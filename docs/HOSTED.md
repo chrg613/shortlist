@@ -1,4 +1,15 @@
-# Invite-only college beta
+# College beta
+
+Invitation-only by default. To allow new Google accounts without invitations, run
+[open-google.sql](../supabase/operator/open-google.sql) in Supabase SQL Editor after 001.
+Keep email login disabled. The script expects Auth to set the Google provider in
+raw_app_meta_data at signup. Verify with a fresh Google account. Google OAuth
+testing restrictions still apply. There is no enrollment cap. Existing explicit
+blocks take precedence. To block a previously unlisted address, upsert its
+lowercase email with enabled=false. To close registration, run
+[invite-only.sql](../supabase/operator/invite-only.sql). This restores invitation checks
+on existing sessions too. It keeps account data and session rows, so an unexpired
+session can work again if access is restored.
 
 Use one always-on Linux container behind an HTTPS reverse proxy and a dedicated Supabase project. Fastify serves the production Vite build and API at one origin. A small existing college VM with Docker and persistent storage is sufficient to start testing. Check the provider's current quotas and charges before creating resources. An existing VM avoids adding a separate frontend host. A sleeping service cannot guarantee a daily refresh.
 

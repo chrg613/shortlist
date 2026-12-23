@@ -86,6 +86,10 @@ test("hosted build signs in, persists consent and feedback, exports, renders PDF
     await other.getByText("Choose second account").click();
     await other.getByText("Agree and continue").click();
     await expect(other.getByRole("heading",{name:"Career Plan"})).toBeVisible();
+    await expect(other.getByText("Start your plan")).toBeVisible();
+    await expect(other.getByText("Your skill evidence")).toHaveCount(0);
+    await other.goto(config.origin+"/discovery");
+    await expect(other.getByRole("button",{name:"My matches"})).toHaveAttribute("aria-pressed","true");
     await expect(page.getByText("Continue with Google")).toBeVisible();
     await page.reload();
     expect(await other.evaluate(async draft=>[

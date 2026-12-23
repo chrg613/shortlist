@@ -230,7 +230,9 @@ export function DiscoveryPage() {
     overviewQuery.isSuccess,
   );
 
-  const [personal, setPersonal] = useState(false);
+  const [personal, setPersonal] = useState(() =>
+    !!document.querySelector("meta[name=shortlist-hosted]") && !searchParams.toString()
+  );
   const [revision, refresh] = useState(0);
   const handleRefresh = useCallback(() => {
     refresh(value => value + 1);
@@ -304,6 +306,7 @@ export function DiscoveryPage() {
         <button className={quickChipClass(personal)} aria-pressed={personal} onClick={() => setPersonal(true)}>My matches</button>
       </div>
       {overview&&<section className="rounded-xl border border-border bg-white p-4 text-sm" aria-label="Collection health">
+        <p>{personal ? "My matches uses your saved profile. The totals below cover the shared job board." : "Everyone sees the same public listings here. Choose My matches for your personal ranking."}</p>
         <strong>{overview.activePostings} active · {overview.distinctPostings} collected</strong>
         <p>Last successful source refresh · {overview.latestSuccessAt?formatDateTime(overview.latestSuccessAt):"None yet"}</p>
         <p>Active means seen on the latest available board in the past 72 hours. Only selected employers are covered. Check the listing before applying.</p>

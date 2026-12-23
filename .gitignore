@@ -80,6 +80,8 @@ documents/
 *.sql
 !/drizzle/*.sql
 !/supabase/migrations/*.sql
+!/supabase/operator/open-google.sql
+!/supabase/operator/invite-only.sql
 *.pgdump
 *.db.*
 *.sqlite*.gz

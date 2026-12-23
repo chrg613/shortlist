@@ -42,15 +42,15 @@ function Login(){
   const [message,show]=useState(location.search.includes("reason=expired")?"Sign-in expired. Start again in one tab.":
     location.search.includes("reason=provider")?"Google sign-in could not be verified. Retry in one tab.":
     location.search.includes("reason=service")?"Sign-in temporarily unavailable. Try again shortly.":
-    location.search.includes("login=failed")?"Sign-in failed. Choose your invited Google account and retry in this tab.":location.search.includes("session=changed")?"Session changed or expired. Sign in again in this tab.":"");
+    location.search.includes("login=failed")?"Sign-in failed. Choose an eligible Google account and retry in this tab.":location.search.includes("session=changed")?"Session changed or expired. Sign in again in this tab.":"");
   async function run(fn:()=>Promise<void>){
     wait(true);show("");
-    try{await fn()}catch{show("Could not sign in. Check your invitation or code and retry later.")}
+    try{await fn()}catch{show("Could not sign in. Check your account or code and retry later.")}
     finally{wait(false)}
   }
   return <main className={card}>
     <h1 className="text-2xl font-semibold">Shortlist</h1>
-    <p>College beta · Choose your invited account. Switching accounts signs out other Shortlist tabs in this browser.</p>
+    <p>College beta · Choose your account. Switching accounts signs out other Shortlist tabs in this browser.</p>
     <button className={button+" w-full"} disabled={busy} onClick={()=>void run(async()=>{
       const result=await send("/auth/google");location.assign(result.url);
     })}>Continue with Google</button>
@@ -63,7 +63,7 @@ function Login(){
       });
     }}>
       <label>Email<input className={input} autoComplete="email" type="email" required value={email} onChange={e=>{setEmail(e.target.value);setVerify(false)}}/></label>
-      {verify&&<label>If invited, enter your email code<input name="token" required className={input} inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6,10}"/></label>}
+      {verify&&<label>If eligible, enter your email code<input name="token" required className={input} inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6,10}"/></label>}
       <button className={button} disabled={busy}>{verify?"Verify code":"Email me a code"}</button>
     </form>}
     {verify&&<button onClick={()=>setVerify(false)}>Request another code</button>}

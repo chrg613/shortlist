@@ -103,6 +103,17 @@ test("Supabase-shaped PostgreSQL schema, forced RLS and authenticated Fastify ro
   const updates=await Promise.all([B.call("/api/profile","PUT",save),B.call("/api/profile","PUT",save)]);
   assert.deepEqual(updates.map(r=>r.statusCode).sort(),[200,409],updates.map(r=>r.body).join("").slice(0,120));
   assert.equal((await A.call("/api/profile")).json().data.profile,null);
+  const readPlan=async(user:typeof A)=>(await user.call("/api/profile/plan")).json();
+  const [empty,engineering]=await Promise.all([readPlan(A),readPlan(B)]);
+  assert.deepEqual(Object.keys(empty).sort(),["goal","revision"]);
+  assert.equal(empty.revision,null);
+  assert.ok(engineering.strengths.length);
+  assert.equal((await A.call("/api/profile/matches")).json().data,null);
+  assert.equal((await A.call("/api/profile","PUT",{revision:null,profile:{...cases.Geography,claims:[]}})).statusCode,200);
+  const [geography,unchanged]=await Promise.all([readPlan(A),readPlan(B)]);
+  assert.notDeepEqual(geography.strengths,engineering.strengths);
+  assert.notDeepEqual(geography.days,engineering.days);
+  assert.deepEqual(unchanged.strengths,engineering.strengths);
   const rev=(await B.call("/api/profile")).json().data.revision;
   assert.equal((await A.call("/api/profile","DELETE",{revision:rev,confirm:true})).statusCode,409);
   const pack=(await B.call("/api/preparation","POST",{kind:"base"})).json();
@@ -193,4 +204,38 @@ test("Railway discovery path must be inside the reported volume",()=>{
   assert.ok(!onVolume("/state-copy/discovery.db","/state"));
   assert.ok(!onVolume("/state/../tmp/discovery.db","/state"));
   assert.ok(!onVolume("/state/discovery.db",undefined));
+});
+
+test("open Google registration keeps sessions owner-scoped, blocks disabled users and rolls back",async t=>{
+  const pg=new PGlite();
+  t.after(()=>pg.close());
+  const store=new Store({
+    transaction<T>(work:(q:Query)=>Promise<T>){
+      return pg.transaction(tx=>work(async(s,p)=>(await tx.query<Record<string,unknown>>(s,p)).rows));
+    },close:()=>pg.close()
+  });
+  await pg.exec("create schema auth; create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz,raw_app_meta_data jsonb)");
+  await pg.exec(readFileSync("supabase/migrations/001_beta.sql","utf8"));
+  await pg.exec(readFileSync("supabase/operator/open-google.sql","utf8"));
+  await assert.rejects(pg.exec(`insert into auth.users values ('${a}','a@example.org',now(),'{"provider":"email"}')`));
+  await pg.exec(`insert into auth.users values ('${a}','a@example.org',now(),'{"provider":"google"}'),
+    ('${b}','b@example.org',null,'{"provider":"google"}'); set role shortlist_app`);
+  await assert.rejects(store.login(b));
+  const first=await store.login(a);
+  await pg.exec("reset role; update auth.users set email_confirmed_at=now(); set role shortlist_app");
+  const second=await store.login(b);
+  for(const [token,owner,other] of [[first,a,b],[second,b,a]] as const){
+    await store.run(token,async q=>{
+      assert.deepEqual(await q("select owner from shortlist.accounts"),[{owner}]);
+      assert.deepEqual(await q("update shortlist.accounts set consent_at=now() where owner=$1 returning owner",[other]),[]);
+    });
+  }
+  await pg.exec("reset role; insert into shortlist.invites values ('a@example.org',false); set role shortlist_app");
+  await assert.rejects(store.run(first,async()=>true));
+  await assert.rejects(store.login(a));
+  await pg.exec("reset role");
+  await pg.exec(readFileSync("supabase/operator/invite-only.sql","utf8"));
+  await pg.exec("set role shortlist_app");
+  await assert.rejects(store.run(second,async()=>true));
+  await assert.rejects(store.login(b));
 });

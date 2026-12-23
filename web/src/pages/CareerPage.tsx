@@ -5,13 +5,14 @@ import type {Career,Plan} from "../../../src/matching/plan";
 import type {Analysis} from "../../../src/analysis/service";
 import {DiscoveryDetailsDrawer} from "../features/discovery/DiscoveryDetailsDrawer";
 
-type Snapshot=Plan & {revision:string|null};
+type Snapshot=Plan & {revision:string};
+type PlanResponse=Snapshot|{revision:null;goal:Career};
 const card="rounded-2xl border border-border bg-white p-5 space-y-3 min-w-0";
 const field="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-2 py-2 text-sm";
 const button="rounded-lg px-4 py-2 bg-blue-700 text-white font-medium disabled:opacity-50";
 const link="text-blue-700 hover:underline font-medium";
 const path="/api/profile/plan";
-async function load():Promise<Snapshot>{
+async function load():Promise<PlanResponse>{
   const response=await fetch(path,{cache:"no-store"});
   if(!response.ok)throw Error();
   return response.json();
@@ -58,7 +59,7 @@ function Interpret({p,model}:{p:Snapshot;model:string}){
   }}>Interpret one public listing with Gemini</button><p role="status">{message}</p></div>;
 }
 export function CareerPage(){
-  const [p,set]=useState<Snapshot>();
+  const [p,set]=useState<PlanResponse>();
   const [busy,wait]=useState(false);
   const [error,show]=useState("");
   const [edit,toggle]=useState(false);
@@ -69,9 +70,7 @@ export function CareerPage(){
     void fetch("/api/analysis/status").then(r=>r.json()).then(a=>{if(a.careerEnabled)setModel(a.model)}).catch(()=>setModel(""));
   },[]);
   if(!p)return <p role="status">{error||"Comparing approved evidence and openings…"}</p>;
-  const {goal,days}=p;
-  const done=days.filter(d=>d.status==="Done").length;
-  const next=p.today;
+  const {goal}=p;
   const save=async(career:Career)=>{
     wait(true);show("");
     try{
@@ -81,6 +80,21 @@ export function CareerPage(){
     }catch{show("Could not save. Check the fields or reload if your profile changed.");}
     finally{wait(false);}
   };
+  if(p.revision===null)return <div className="mx-auto max-w-6xl space-y-5">
+    <h1 className="text-2xl font-semibold tracking-tight">Career Plan</h1>
+    <section className={card}>
+      <h2 className="text-lg font-semibold">Start your plan</h2>
+      <p>Save your skills, projects or experience to get personal recommendations. You can also start with a goal alone.</p>
+      <Link className={link} to="/profile">Set up my profile</Link>
+      <button className={link+" ml-4"} onClick={()=>toggle(!edit)}>{edit?"Cancel":"Edit goal"}</button>
+      {error&&<p role="alert">{error}</p>}
+      {edit&&<fieldset disabled={busy}><GoalForm goal={goal} save={save}/></fieldset>}
+    </section>
+  </div>;
+
+  const {days}=p;
+  const done=days.filter(d=>d.status==="Done").length;
+  const next=p.today;
   return <div className="mx-auto max-w-6xl space-y-5 break-words text-sm leading-relaxed">
     <header className="flex flex-wrap items-center justify-between gap-3"><h1 className="text-2xl font-semibold tracking-tight">Career Plan</h1>
       <Link className={link} to="/profile">Profile & location preferences ↗</Link></header>
