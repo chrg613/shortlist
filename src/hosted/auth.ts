@@ -31,6 +31,8 @@ export const session=(request:FastifyRequest)=>cookie(request,"shortlist");
 const setCookie=(name:string,value:string,seconds:number)=>"__Host-"+name+"="+value+"; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age="+seconds;
 export const clear=setCookie("shortlist","",0);
 export const tag=(token:string)=>digest("tab:"+token);
+// A tab stores only this non-authorizing fingerprint, never the session cookie.
+const binding=(token:string)=>digest("binding:"+token);
 const email=z.email().max(254).toLowerCase();
 
 export function registerAuth(app:FastifyInstance,store:Store,config:Settings){
@@ -42,12 +44,17 @@ export function registerAuth(app:FastifyInstance,store:Store,config:Settings){
     if(!response.ok)throw denied();
     return response.json() as Promise<unknown>;
   }
-  async function finish(reply:FastifyReply,result:unknown,expected?:string){
+  class AccessDenied extends Error {}
+  async function finish(req:FastifyRequest,reply:FastifyReply,result:unknown,expected?:string){
     const access=z.object({access_token:z.string().min(1)}).parse(result).access_token;
     const user=z.object({id:z.uuid(),email,email_confirmed_at:z.string().min(1)}).parse(await auth("user",undefined,access));
     if(expected&&user.email!==expected)throw denied();
-    const token=await store.login(user.id);
+    const token=await store.login(user.id,session(req)).catch(error=>{
+      if(!expected&&error instanceof ApiError)throw new AccessDenied();
+      throw error;
+    });
     reply.header("Set-Cookie",expected?setCookie("shortlist",token,28800):[setCookie("shortlist",token,28800),setCookie("pkce","",0)]);
+    return binding(token);
   }
   if(config.emailEnabled)app.post("/auth/email",async req=>{
     const input=z.strictObject({email}).parse(req.body);
@@ -56,37 +63,42 @@ export function registerAuth(app:FastifyInstance,store:Store,config:Settings){
   });
   if(config.emailEnabled)app.post("/auth/verify",async(req,reply)=>{
     const input=z.strictObject({email,token:z.string().regex(/^\d{6,10}$/)}).parse(req.body);
-    await finish(reply,await auth("verify",{...input,type:"email"}),input.email);
-    return {ok:true};
+    const fingerprint=await finish(req,reply,await auth("verify",{...input,type:"email"}),input.email);
+    return {ok:true,fingerprint};
   });
   app.post("/auth/google",async(req,reply)=>{
     z.strictObject({}).parse(req.body);
     const verifier=nonce();
-    const params=new URLSearchParams({provider:"google",redirect_to:config.origin+"/auth/callback",
+    const params=new URLSearchParams({provider:"google",prompt:"select_account",redirect_to:config.origin+"/auth/callback",
       code_challenge:createHash("sha256").update(verifier).digest("base64url"),code_challenge_method:"s256"});
     reply.header("Set-Cookie",setCookie("pkce",verifier,600));
     return {url:base+"authorize?"+params};
   });
   app.get("/auth/callback",async(req,reply)=>{
+    let reason="expired";
     try{
       const verifier=cookie(req,"pkce");
       if(!verifier)throw denied();
+      reason="provider";
       const {code}=z.object({code:z.string().min(1).max(1024)}).parse(req.query);
-      await finish(reply,await auth("token?grant_type=pkce",{auth_code:code,code_verifier:verifier}));
-      return reply.redirect("/");
-    }catch{
-      reply.header("Set-Cookie",setCookie("pkce","",0));
-      return reply.redirect("/?login=failed");
+      const fingerprint=await finish(req,reply,await auth("token?grant_type=pkce",{auth_code:code,code_verifier:verifier}));
+      return reply.redirect("/#signed-in="+fingerprint);
+    }catch(error){
+      if(error instanceof AccessDenied)reason="access";
+      else if(!(error instanceof ApiError||error instanceof z.ZodError))reason="service";
+      // A late callback from an older tab must not erase a newer verifier.
+      return reply.redirect("/?login=failed&reason="+reason);
     }
   });
   app.get("/auth/session",async req=>{
     const token=session(req);
-    return store.run(token,async(_q,_uid,consent)=>({consent,tag:tag(token),repository:config.repository,issues:config.issues}));
+    return store.run(token,async(_q,_uid,consent)=>({consent,fingerprint:binding(token),tag:tag(token),repository:config.repository,issues:config.issues}));
   });
   app.post("/auth/logout",async(req,reply)=>{
     const token=session(req);
+    if(token&&req.headers["x-shortlist-session"]!==tag(token))throw denied();
     if(token)await store.run(token,async q=>{await q("select shortlist.logout()")}).catch(e=>{if(!(e instanceof ApiError))throw e;});
-    reply.header("Set-Cookie",clear).header("Clear-Site-Data",'"cache", "storage"');
+    reply.header("Set-Cookie",clear);
     return {ok:true};
   });
   app.put("/api/account/consent",async req=>{

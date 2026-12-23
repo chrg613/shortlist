@@ -1,7 +1,26 @@
 import {useEffect,useState} from "react";
 import {App} from "./App";
 
-interface Session {tag:string;consent:boolean;repository:string|null;issues:string|null}
+import {queryClient} from "./api/queries";
+const tabKey="shortlist-session-fingerprint";
+function notifyTabs(message:string){
+  if(!window.BroadcastChannel)return;
+  const channel=new BroadcastChannel("shortlist-auth");
+  channel.postMessage(message);
+  channel.close();
+}
+function bind(fingerprint:string){
+  if(!/^[a-f0-9]{64}$/.test(fingerprint))throw Error("Invalid sign-in");
+  sessionStorage.setItem(tabKey,fingerprint);
+  notifyTabs("changed");
+}
+const callback=document.querySelector("meta[name=shortlist-hosted]")&&location.hash.match(/^#signed-in=([a-f0-9]{64})$/);
+if(callback){
+  history.replaceState(null,"","/");
+  bind(callback[1]!);
+}
+if(location.search.includes("login=failed"))sessionStorage.removeItem(tabKey);
+interface Session {fingerprint:string;tag:string;consent:boolean;repository:string|null;issues:string|null}
 const button="rounded-lg bg-blue-700 px-4 py-2 text-white disabled:opacity-50";
 const input="w-full rounded-lg border border-slate-300 p-2";
 const card="mx-auto mt-12 max-w-md space-y-4 rounded-2xl border border-border bg-white p-6 text-sm";
@@ -12,16 +31,18 @@ async function send(path:string,body:object={},method="POST"){
   return response.json();
 }
 function loginChanged(){
-  const channel=new BroadcastChannel("shortlist-auth");
-  channel.postMessage("changed");
-  channel.close();
+  sessionStorage.removeItem(tabKey);
+  notifyTabs("changed");
   location.replace("/");
 }
 function Login(){
   const [email,setEmail]=useState("");
   const [verify,setVerify]=useState(false);
   const [busy,wait]=useState(false);
-  const [message,show]=useState(location.search.includes("login=failed")?"Sign-in failed. Check your invitation.":"");
+  const [message,show]=useState(location.search.includes("reason=expired")?"Sign-in expired. Start again in one tab.":
+    location.search.includes("reason=provider")?"Google sign-in could not be verified. Retry in one tab.":
+    location.search.includes("reason=service")?"Sign-in temporarily unavailable. Try again shortly.":
+    location.search.includes("login=failed")?"Sign-in failed. Choose your invited Google account and retry in this tab.":location.search.includes("session=changed")?"Session changed or expired. Sign in again in this tab.":"");
   async function run(fn:()=>Promise<void>){
     wait(true);show("");
     try{await fn()}catch{show("Could not sign in. Check your invitation or code and retry later.")}
@@ -29,7 +50,7 @@ function Login(){
   }
   return <main className={card}>
     <h1 className="text-2xl font-semibold">Shortlist</h1>
-    <p>College beta · Sign in with your invited email address.</p>
+    <p>College beta · Choose your invited account. Switching accounts signs out other Shortlist tabs in this browser.</p>
     <button className={button+" w-full"} disabled={busy} onClick={()=>void run(async()=>{
       const result=await send("/auth/google");location.assign(result.url);
     })}>Continue with Google</button>
@@ -37,7 +58,7 @@ function Login(){
       event.preventDefault();
       const token=new FormData(event.currentTarget).get("token");
       void run(async()=>{
-        if(verify){await send("/auth/verify",{email,token});loginChanged();}
+        if(verify){const result=await send("/auth/verify",{email,token});bind(result.fingerprint);location.replace("/");}
         else{await send("/auth/email",{email});setVerify(true);}
       });
     }}>
@@ -56,46 +77,100 @@ export function Beta(){
   const [session,set]=useState<Session|null>();
   const [open,toggle]=useState(false);
   const [message,show]=useState("");
+  const [leaving,leave]=useState<"pending"|"failed"|null>(null);
+  async function signOut(){
+    if(!session)return;
+    leave("pending");
+    sessionStorage.removeItem(tabKey);
+    queryClient.clear();
+    notifyTabs("logout:"+session.fingerprint);
+    try{
+      const result=await nativeFetch("/auth/logout",{method:"POST",body:"{}",keepalive:true,
+        headers:{"Content-Type":"application/json","X-Shortlist-Session":session.tag},
+        cache:"no-store",redirect:"error",signal:AbortSignal.timeout(10000)});
+      if(!result.ok&&result.status!==401)throw Error();
+      history.replaceState(null,"","/");
+      set(null);
+      leave(null);
+    }catch{leave("failed")}
+  }
   useEffect(()=>{
+    if(leaving){document.getElementById("root")!.hidden=false;return;}
     let active=true;
-    const channel=new BroadcastChannel("shortlist-auth");
-    channel.onmessage=()=>location.reload();
-    async function check(){
-      const response=await nativeFetch("/auth/session",{cache:"no-store"});
-      if(!response.ok){if(active)set(null);return;}
-      const data:Session=await response.json();
-      if(!active)return;
-      // Bind all existing API clients to this tab's session, including PDF downloads.
-      window.fetch=async(resource,init)=>{
-        const url=new URL(resource instanceof Request?resource.url:String(resource),location.href);
-        if(url.origin!==location.origin||!url.pathname.startsWith("/api/"))return nativeFetch(resource,init);
-        const headers=new Headers(init?.headers??(resource instanceof Request?resource.headers:undefined));
-        headers.set("X-Shortlist-Session",data.tag);
-        const res=await nativeFetch(resource,{...init,headers,redirect:"error",cache:"no-store"});
-        if(res.status===401)location.replace("/");
-        return res;
-      };
-      set(data);
+    const pinned=sessionStorage.getItem(tabKey);
+    if(!pinned){set(null);return;}
+    let locked=false;
+    const channel=window.BroadcastChannel?new BroadcastChannel("shortlist-auth"):null;
+    const root=document.getElementById("root")!;
+    function lock(){
+      if(!active||locked)return;
+      locked=true;
+      root.hidden=true;
+      sessionStorage.removeItem(tabKey);
+      queryClient.clear();
+      location.replace("/?session=changed");
     }
-    void check().catch(()=>{if(active)show("Session check failed. Reload to retry.")});
-    const watch=setInterval(async()=>{
-      if(!active)return;
+    let sequence=0;
+    async function check(){
+      const seq=++sequence;
       try{
-        const r=await nativeFetch("/auth/session",{cache:"no-store"});
-        if(active&&r.status===401&&document.querySelector("[data-session]"))location.replace("/");
-      }catch{/* Offline. Protected requests still require a live session. */}
-    },60000);
-    const restore=(event:PageTransitionEvent)=>{if(event.persisted)location.reload()};
+        const response=await nativeFetch("/auth/session",{cache:"no-store",redirect:"error",signal:AbortSignal.timeout(10000)});
+        if(!active||locked||seq!==sequence)return;
+        if(response.status===401){lock();return;}
+        if(!response.ok)throw Error();
+        const data:Session=await response.json();
+        if(!active||locked||seq!==sequence)return;
+        if(data.fingerprint!==pinned){lock();return;}
+        window.fetch=async(resource,init)=>{
+          const url=new URL(resource instanceof Request?resource.url:String(resource),location.href);
+          if(url.origin!==location.origin||(!url.pathname.startsWith("/api/")&&url.pathname!=="/auth/logout"))return nativeFetch(resource,init);
+          if(locked||!active)throw Error("Session changed");
+          const headers=new Headers(init?.headers??(resource instanceof Request?resource.headers:undefined));
+          headers.set("X-Shortlist-Session",data.tag);
+          const res=await nativeFetch(resource,{...init,headers,redirect:"error",cache:"no-store"});
+          if(res.status===401)lock();
+          if(locked||!active)throw Error("Session changed");
+          return res;
+        };
+        set(data);
+        root.hidden=document.hidden;
+      }catch{
+        if(active&&!locked&&seq===sequence){
+          root.hidden=false;
+          queryClient.clear();
+          set(undefined);
+          show("Unable to verify this session. Refresh to retry.");
+        }
+      }
+    }
+    const conceal=()=>{root.hidden=true};
+    const restore=()=>{if(document.hidden)conceal();else void check()};
+    if(channel)channel.onmessage=event=>{if(event.data==="logout:"+pinned)return lock();conceal();void check()};
+    window.addEventListener("pagehide",conceal);
     window.addEventListener("pageshow",restore);
-    return ()=>{active=false;clearInterval(watch);channel.close();window.fetch=nativeFetch;window.removeEventListener("pageshow",restore)};
-  },[]);
+    window.addEventListener("focus",restore);
+    document.addEventListener("visibilitychange",restore);
+    const watch=setInterval(()=>{if(!document.hidden)void check()},60000);
+    void check();
+    return ()=>{
+      active=false;clearInterval(watch);channel?.close();window.fetch=nativeFetch;
+      window.removeEventListener("pagehide",conceal);
+      window.removeEventListener("pageshow",restore);
+      window.removeEventListener("focus",restore);
+      document.removeEventListener("visibilitychange",restore);
+    };
+  },[leaving]);
+  if(leaving)return <main className={card} role="status">{leaving==="pending"?"Signing out…":<>
+    Workspace hidden. Server sign-out was not confirmed. <button className={button} onClick={()=>void signOut()}>Retry sign out</button>
+  </>}</main>;
   if(session===undefined)return <p className={card}>{message||"Checking session…"}</p>;
   if(!session)return <Login/>;
   async function run(action:()=>Promise<void>){
     show("");
     try{await action()}catch{show("Request failed. Please retry.");}
   }
-  const logout=<button onClick={()=>void run(async()=>{await send("/auth/logout");loginChanged()})}>Sign out</button>;
+  const logout=<><button onClick={()=>void signOut()}>Sign out</button>
+    <button onClick={()=>void signOut()}>Switch account</button></>;
   const remove=<button className="text-red-700" onClick={()=>void run(async()=>{
     if(prompt("Delete this account, invitation and all private records? Type DELETE to confirm.")==="DELETE"){
       await send("/api/account",{confirm:"DELETE"},"DELETE");loginChanged();

@@ -63,12 +63,23 @@ test("Supabase-shaped PostgreSQL schema, forced RLS and authenticated Fastify ro
   assert.equal(redirect.origin,config.platform);
   assert.equal(redirect.searchParams.get("redirect_to"),config.origin+"/auth/callback");
   assert.ok(redirect.searchParams.get("code_challenge"));
+  const expired=await app.inject({url:"/auth/callback?code=synthetic",headers:{host:headers.host}});
+  assert.equal(expired.headers.location,"/?login=failed&reason=expired");
   const callback=await app.inject({url:"/auth/callback?code=synthetic",headers:{host:headers.host,cookie:"__Host-pkce="+google.cookies[0]!.value}});
-  assert.equal(callback.headers.location,"/");
+  assert.equal(redirect.searchParams.get("prompt"),"select_account");
+  assert.match(String(callback.headers.location),/^\/#signed-in=[a-f0-9]{64}$/);
   const googleSession="__Host-shortlist="+callback.cookies[0]!.value;
   assert.equal((await getSession(googleSession)).consent,false);
-  await app.inject({url:"/auth/logout",method:"POST",headers:{...headers,cookie:googleSession},payload:{}});
+  const info=await getSession(googleSession);
+  assert.equal(callback.headers.location,"/#signed-in="+info.fingerprint);
+  const rotated=await app.inject({url:"/auth/verify",method:"POST",headers:{...headers,cookie:googleSession},payload:{email:"b@example.org",token:"123456"}});
+  assert.equal(rotated.statusCode,200);
+  const replacement="__Host-shortlist="+rotated.cookies[0]!.value;
+  const fresh=await getSession(replacement);
+  assert.notEqual(fresh.fingerprint,info.fingerprint);
   assert.equal((await getSession(googleSession)).error.code,"BAD_REQUEST");
+  await app.inject({url:"/auth/logout",method:"POST",headers:{...headers,cookie:replacement,"x-shortlist-session":fresh.tag},payload:{}});
+  assert.equal((await getSession(replacement)).error.code,"BAD_REQUEST");
   const probe={host:"healthcheck.railway.app"};
   assert.equal((await app.inject({url:"/api/health",headers:probe})).statusCode,200);
   for(const url of ["/api/health?x=1","/api/profile","/auth/session","/"])
@@ -77,6 +88,8 @@ test("Supabase-shaped PostgreSQL schema, forced RLS and authenticated Fastify ro
   assert.equal((await app.inject({url:"/api/health",method:"POST",headers:probe})).statusCode,403);
   assert.equal((await app.inject({url:"/auth/verify",method:"POST",headers,payload:{email:"a@example.org",token:"123456",id:b}})).statusCode,400);
   const A=await login("a"),B=await login("b");
+  assert.equal((await app.inject({url:"/auth/logout",method:"POST",headers:{...A.h,cookie:B.h.cookie},payload:{}})).statusCode,401);
+  assert.equal((await B.call("/api/profile")).statusCode,200);
   await pg.exec("reset role; update shortlist.invites set enabled=false where email='a@example.org'; set role shortlist_app");
   assert.equal((await A.call("/api/profile")).statusCode,401);
   assert.equal((await B.call("/api/profile")).statusCode,200);

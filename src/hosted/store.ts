@@ -44,9 +44,13 @@ export class Store{
   async invited(email:string){
     return this.pool.transaction(async q=>(await q("select shortlist.invited($1) as ok",[email]))[0]?.ok===true);
   }
-  async login(uid:string){
+  async login(uid:string,previous=""){
     const token=nonce();
     await this.pool.transaction(async q=>{
+      if(previous){
+        await q("select set_config('shortlist.digest',$1,true)",[digest(previous)]);
+        await q("select shortlist.logout()");
+      }
       if(!(await q("select shortlist.issue($1,$2) as ok",[uid,digest(token)]))[0]?.ok)throw denied();
       await q("select set_config('shortlist.digest',$1,true)",[digest(token)]);
       await q("insert into shortlist.accounts(owner) values(shortlist.identity()) on conflict do nothing");
