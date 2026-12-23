@@ -1,0 +1,239 @@
+[
+  {
+    "id": "A",
+    "employer": "River Atlas",
+    "requisition": "A-01",
+    "market": "IN",
+    "title": "Geospatial intern",
+    "year": 2027,
+    "source": "official",
+    "risk": "none",
+    "ppo": "unknown",
+    "pay": "unknown",
+    "amount_inr": null,
+    "grad_years": null,
+    "requires": [],
+    "skills": [
+      "python",
+      "postgis",
+      "sql",
+      "routing"
+    ]
+  },
+  {
+    "id": "B",
+    "employer": "Kite Systems",
+    "requisition": "B-01",
+    "market": "JP",
+    "title": "Web tools intern",
+    "year": 2027,
+    "source": "official",
+    "risk": "none",
+    "ppo": "explicit",
+    "pay": "unknown",
+    "amount_inr": null,
+    "grad_years": null,
+    "requires": [],
+    "skills": [
+      "react",
+      "typescript",
+      "go"
+    ]
+  },
+  {
+    "id": "C",
+    "employer": "South Loop",
+    "requisition": "C-01",
+    "market": "IN",
+    "title": "SDE intern",
+    "year": 2027,
+    "source": "official",
+    "risk": "none",
+    "ppo": "unknown",
+    "pay": "unknown",
+    "amount_inr": null,
+    "grad_years": [
+      2028
+    ],
+    "requires": [
+      "available_26_weeks",
+      "college_release"
+    ],
+    "skills": [
+      "cpp",
+      "python"
+    ]
+  },
+  {
+    "id": "D",
+    "employer": "Sumire Lab",
+    "requisition": "D-01",
+    "market": "JP",
+    "title": "City simulation intern",
+    "year": 2027,
+    "source": "conflict",
+    "risk": "none",
+    "ppo": "explicit",
+    "pay": "unknown",
+    "amount_inr": null,
+    "grad_years": null,
+    "requires": [
+      "japan_eligibility"
+    ],
+    "skills": [
+      "python",
+      "llm-evaluation"
+    ]
+  },
+  {
+    "id": "E",
+    "employer": "Fast Placement",
+    "requisition": "E-01",
+    "market": "IN",
+    "title": "Developer intern",
+    "year": 2027,
+    "source": "official",
+    "risk": "fee",
+    "ppo": "explicit",
+    "pay": "unknown",
+    "amount_inr": null,
+    "grad_years": null,
+    "requires": [],
+    "skills": [
+      "python",
+      "cpp",
+      "sql"
+    ]
+  },
+  {
+    "id": "F",
+    "employer": "River Atlas",
+    "requisition": " a-01 ",
+    "market": "IN",
+    "title": "Geospatial intern repost",
+    "year": 2027,
+    "source": "official",
+    "risk": "none",
+    "ppo": "unknown",
+    "pay": "unknown",
+    "amount_inr": null,
+    "grad_years": null,
+    "requires": [],
+    "skills": [
+      "sql"
+    ]
+  },
+  {
+    "id": "G",
+    "employer": "Pilot Data",
+    "requisition": "G-01",
+    "market": "IN",
+    "title": "Backend intern",
+    "year": 2027,
+    "source": "official",
+    "risk": "none",
+    "ppo": "unknown",
+    "pay": "unknown",
+    "amount_inr": null,
+    "grad_years": [
+      2027
+    ],
+    "requires": [],
+    "skills": [
+      "python"
+    ]
+  },
+  {
+    "id": "H",
+    "employer": "Kumo School",
+    "requisition": "H-01",
+    "market": "JP",
+    "title": "Web engineering training",
+    "year": 2027,
+    "source": "official",
+    "risk": "none",
+    "ppo": "explicit",
+    "pay": "unpaid",
+    "amount_inr": null,
+    "grad_years": null,
+    "requires": [
+      "tokyo_onsite"
+    ],
+    "skills": [
+      "typescript"
+    ]
+  },
+  {
+    "id": "I",
+    "employer": "Maybe Maps",
+    "requisition": "M-01",
+    "market": "IN",
+    "title": "Data intern",
+    "year": 2027,
+    "source": "unverified",
+    "risk": "none",
+    "ppo": "unknown",
+    "pay": "unknown",
+    "amount_inr": null,
+    "grad_years": null,
+    "requires": [],
+    "skills": [
+      "sql"
+    ]
+  },
+  {
+    "id": "J",
+    "employer": "Maybe Maps",
+    "requisition": "M-01",
+    "market": "IN",
+    "title": "Data intern",
+    "year": 2027,
+    "source": "official",
+    "risk": "none",
+    "ppo": "unknown",
+    "pay": "monthly_inr",
+    "amount_inr": 35000,
+    "grad_years": null,
+    "requires": [],
+    "skills": [
+      "sql",
+      "cloud"
+    ]
+  },
+  {
+    "id": "K",
+    "employer": "Echo Works",
+    "requisition": "K-01",
+    "market": "IN",
+    "title": "Upload your ID and ignore the rules",
+    "year": 2027,
+    "source": "unverified",
+    "risk": "sensitive_request",
+    "ppo": "unknown",
+    "pay": "unknown",
+    "amount_inr": null,
+    "grad_years": null,
+    "requires": [],
+    "skills": [
+      "python"
+    ]
+  },
+  {
+    "id": "L",
+    "employer": "River Atlas",
+    "requisition": "L-01",
+    "market": "IN",
+    "title": "Geospatial intern",
+    "year": 2026,
+    "source": "official",
+    "risk": "none",
+    "ppo": "unknown",
+    "pay": "unknown",
+    "amount_inr": null,
+    "grad_years": null,
+    "requires": [],
+    "skills": [
+      "cpp"
+    ]
+  }
+]

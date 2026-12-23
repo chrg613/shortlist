@@ -1,0 +1,44 @@
+{
+  "target_year": 2027,
+  "graduation_year": 2028,
+  "markets": [
+    "IN",
+    "JP"
+  ],
+  "target_india_ctc_inr": 1800000,
+  "minimum_monthly_stipend_inr": null,
+  "facts": {
+    "available_26_weeks": null,
+    "college_release": null,
+    "tokyo_onsite": null,
+    "japan_eligibility": null,
+    "japanese_n2": null
+  },
+  "evidence": [
+    {
+      "id": "e1",
+      "label": "Sample transit map import",
+      "tags": [
+        "python",
+        "sql",
+        "postgis"
+      ]
+    },
+    {
+      "id": "e2",
+      "label": "Example web viewer",
+      "tags": [
+        "typescript",
+        "react"
+      ]
+    },
+    {
+      "id": "e3",
+      "label": "Sample image reader",
+      "tags": [
+        "cpp",
+        "python"
+      ]
+    }
+  ]
+}

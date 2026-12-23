@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1797787790133,
+      "tag": "0000_flowery_colonel_america",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1797864429208,
+      "tag": "0001_calm_xavin",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797865451168,
+      "tag": "0002_bouncy_radioactive_man",
+      "breakpoints": true
+    }
+  ]
+}

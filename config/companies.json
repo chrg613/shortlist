@@ -1,0 +1,1140 @@
+[
+  {
+    "name": "Mapbox",
+    "website": "https://www.mapbox.com/",
+    "careers": "https://www.mapbox.com/careers",
+    "industry": "Navigation",
+    "focus": "Map SDKs and lane guidance for mobile and vehicle applications",
+    "domains": [
+      "Mapping",
+      "GIS",
+      "API"
+    ],
+    "technologies": [
+      "GIS",
+      "API",
+      "Mapbox GL JS"
+    ],
+    "countries": [
+      "JP",
+      "US",
+      "DE"
+    ],
+    "locations": [],
+    "sources": [
+      "https://www.mapbox.com/careers"
+    ],
+    "observed": "2026-12-22T11:00:54Z",
+    "verified": true,
+    "signals": [
+      {
+        "type": "Vacancy",
+        "excerpt": "Senior/Staff Software Development Engineer, EV Platform in Japan",
+        "source": "https://www.mapbox.com/careers",
+        "observed": "2026-12-22T11:00:54Z",
+        "expires": "2027-01-05T11:00:54.000Z",
+        "confidence": "Official",
+        "countries": [
+          "JP"
+        ],
+        "level": "Experienced"
+      }
+    ]
+  },
+  {
+    "name": "TomTom",
+    "website": "https://www.tomtom.com/",
+    "careers": "https://www.tomtom.com/careers/",
+    "industry": "Navigation",
+    "focus": "Real-time maps and traffic services for fleets and carmakers",
+    "domains": [
+      "Mapping",
+      "API"
+    ],
+    "technologies": [
+      "API"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "locations": [
+      "Pune"
+    ],
+    "sources": [
+      "https://www.tomtom.com/careers/"
+    ],
+    "observed": "2026-12-22T11:00:54Z",
+    "verified": true,
+    "signals": [
+      {
+        "type": "Hiring",
+        "excerpt": "16 open positions across 11 teams in the careers snapshot",
+        "source": "https://www.tomtom.com/careers/",
+        "observed": "2026-12-22T11:00:54Z",
+        "expires": "2027-01-05T11:00:54.000Z",
+        "confidence": "Official"
+      }
+    ]
+  },
+  {
+    "name": "Esri",
+    "website": "https://www.esri.com/",
+    "careers": "https://www.esri.com/en-us/about/careers/overview",
+    "industry": "Geospatial software",
+    "focus": "ArcGIS enterprise services and geospatial analysis with AI",
+    "domains": [
+      "GIS",
+      "Mapping",
+      "Deep learning",
+      "Distributed systems",
+      "Backend"
+    ],
+    "technologies": [
+      "GIS",
+      "Deep learning",
+      "ArcGIS"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "locations": [
+      "New Delhi"
+    ],
+    "sources": [
+      "https://www.esri.com/en-us/about/careers/overview",
+      "https://www.esri.com/en-us/about/about-esri/rd-center-new-delhi"
+    ],
+    "observed": "2026-12-22T11:00:54Z",
+    "verified": true,
+    "signals": [
+      {
+        "type": "Engineering",
+        "excerpt": "The New Delhi center works on enterprise GIS and AI",
+        "source": "https://www.esri.com/en-us/about/about-esri/rd-center-new-delhi",
+        "observed": "2026-12-22T11:00:54Z",
+        "expires": "2027-03-22T11:00:54.000Z",
+        "confidence": "Official",
+        "countries": [
+          "IN"
+        ]
+      },
+      {
+        "type": "Vacancy",
+        "excerpt": "Product Engineer in software reliability. The role asks for 2–6 years of operational experience.",
+        "source": "https://www.esri.com/careers/5123410007",
+        "observed": "2026-12-22T11:00:54Z",
+        "expires": "2027-01-05T11:00:54.000Z",
+        "confidence": "Official",
+        "level": "Experienced"
+      }
+    ]
+  },
+  {
+    "name": "MapmyIndia",
+    "website": "https://www.mapmyindia.com/",
+    "careers": "https://www.mapmyindia.com/careers/",
+    "industry": "Navigation",
+    "focus": "Mappls navigation, embedded maps and mGIS analytics",
+    "domains": [
+      "GIS",
+      "Mapping",
+      "API"
+    ],
+    "technologies": [
+      "GIS",
+      "API",
+      "mGIS",
+      "Android"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "locations": [
+      "Delhi NCR"
+    ],
+    "sources": [
+      "https://www.mapmyindia.com/careers/"
+    ],
+    "observed": "2026-12-22T11:00:54Z",
+    "verified": true,
+    "signals": [
+      {
+        "type": "Vacancy",
+        "excerpt": "Android Developer in Delhi NCR",
+        "source": "https://www.mapmyindia.com/careers/",
+        "observed": "2026-12-22T11:00:54Z",
+        "expires": "2027-01-05T11:00:54.000Z",
+        "confidence": "Official",
+        "countries": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Planet",
+    "website": "https://www.planet.com/",
+    "careers": "https://www.planet.com/company/careers/",
+    "industry": "Earth observation",
+    "focus": "Satellite imagery and monitoring for agriculture and infrastructure",
+    "domains": [
+      "Mapping",
+      "Earth observation"
+    ],
+    "technologies": [],
+    "countries": [
+      "DE"
+    ],
+    "locations": [
+      "Berlin"
+    ],
+    "sources": [
+      "https://www.planet.com/company/careers/",
+      "https://www.planet.com/contact/"
+    ],
+    "observed": "2026-12-22T11:00:54Z",
+    "verified": true,
+    "signals": []
+  },
+  {
+    "name": "Preferred Networks",
+    "website": "https://www.preferred.jp/",
+    "careers": "https://www.preferred.jp/en/careers/",
+    "industry": "AI infrastructure",
+    "focus": "AI chips, computing systems and generative foundation models",
+    "domains": [
+      "Machine learning",
+      "LLM",
+      "AI infrastructure"
+    ],
+    "technologies": [
+      "Machine learning",
+      "LLM",
+      "Deep learning"
+    ],
+    "countries": [
+      "JP"
+    ],
+    "locations": [],
+    "sources": [
+      "https://www.preferred.jp/en/careers/",
+      "https://www.preferred.jp/en/careers/internship"
+    ],
+    "observed": "2026-12-22T11:00:54Z",
+    "verified": true,
+    "signals": [
+      {
+        "type": "Internship",
+        "excerpt": "The 2026 program ran through September and required work eligibility in Japan",
+        "source": "https://www.preferred.jp/en/careers/internship",
+        "observed": "2026-12-22T11:00:54Z",
+        "expires": "2027-03-22T11:00:54.000Z",
+        "confidence": "Official",
+        "countries": [
+          "JP"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Woven by Toyota",
+    "website": "https://www.woven.toyota/",
+    "careers": "https://www.woven.toyota/en/careers/",
+    "industry": "Automotive software",
+    "focus": "Arene vehicle software, driving systems and positioning with sensors",
+    "domains": [
+      "Robotics",
+      "Simulation",
+      "AI infrastructure"
+    ],
+    "technologies": [
+      "Arene"
+    ],
+    "countries": [
+      "JP",
+      "US"
+    ],
+    "locations": [
+      "Tokyo",
+      "Palo Alto"
+    ],
+    "sources": [
+      "https://www.woven.toyota/en/careers/",
+      "https://www.woven.toyota/en/careers/internship/"
+    ],
+    "observed": "2026-12-22T11:00:54Z",
+    "verified": true,
+    "signals": [
+      {
+        "type": "Internship",
+        "excerpt": "The Japan program describes 2027 cohorts and Tokyo relocation conditions",
+        "source": "https://www.woven.toyota/en/careers/internship/",
+        "observed": "2026-12-22T11:00:54Z",
+        "expires": "2027-03-22T11:00:54.000Z",
+        "confidence": "Official",
+        "countries": [
+          "JP"
+        ]
+      },
+      {
+        "type": "Vacancy",
+        "excerpt": "Internship posting with experience limits and visa conditions. Check cohort dates before applying.",
+        "source": "https://www.woven.toyota/en/careers/detail/262e9ed7-ea7f-4b28-abdc-8e9f3a5c4daa",
+        "observed": "2026-12-22T11:00:54Z",
+        "expires": "2027-01-05T11:00:54.000Z",
+        "confidence": "Official",
+        "countries": [
+          "JP"
+        ],
+        "level": "Internship"
+      }
+    ]
+  },
+  {
+    "name": "Postman",
+    "website": "https://www.postman.com/",
+    "careers": "https://www.postman.com/company/careers/",
+    "industry": "Developer tools",
+    "focus": "API development and collaboration with a programmable workflow platform",
+    "domains": [
+      "API",
+      "Backend"
+    ],
+    "technologies": [
+      "API"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "locations": [
+      "Bangalore",
+      "Hyderabad"
+    ],
+    "sources": [
+      "https://www.postman.com/company/careers/",
+      "https://www.postman.com/company/careers/open-positions/"
+    ],
+    "observed": "2026-12-22T11:00:54Z",
+    "verified": true,
+    "signals": [
+      {
+        "type": "Vacancy",
+        "excerpt": "Backend and System Engineer, Flows",
+        "source": "https://www.postman.com/company/careers/open-positions/",
+        "observed": "2026-12-22T11:00:54Z",
+        "expires": "2027-01-05T11:00:54.000Z",
+        "confidence": "Official"
+      }
+    ]
+  },
+  {
+    "name": "BrowserStack",
+    "website": "https://www.browserstack.com/",
+    "careers": "https://www.browserstack.com/careers",
+    "industry": "Developer tools",
+    "focus": "Cloud testing for web and mobile applications",
+    "domains": [
+      "Testing",
+      "Cloud"
+    ],
+    "technologies": [],
+    "countries": [
+      "IN"
+    ],
+    "locations": [
+      "Mumbai (founding location)"
+    ],
+    "sources": [
+      "https://www.browserstack.com/careers",
+      "https://www.browserstack.com/press/browserstack-announce-50-million-investment-accel"
+    ],
+    "observed": "2026-12-22T11:00:54Z",
+    "verified": true,
+    "signals": []
+  },
+  {
+    "name": "Atlassian",
+    "website": "https://www.atlassian.com/",
+    "careers": "https://www.atlassian.com/company/careers",
+    "industry": "Developer tools",
+    "focus": "Jira and Bitbucket support development workflows and code delivery",
+    "domains": [
+      "Developer tools",
+      "Machine learning",
+      "Backend"
+    ],
+    "technologies": [
+      "Machine learning",
+      "Jira",
+      "Bitbucket"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "locations": [
+      "Bengaluru"
+    ],
+    "sources": [
+      "https://www.atlassian.com/company/careers",
+      "https://www.atlassian.com/company/careers/all-jobs"
+    ],
+    "observed": "2026-12-22T11:00:54Z",
+    "verified": true,
+    "signals": [
+      {
+        "type": "Vacancy",
+        "excerpt": "Senior Machine Learning Engineer, Responsible AI in Bengaluru or remote",
+        "source": "https://www.atlassian.com/company/careers/all-jobs",
+        "observed": "2026-12-22T11:00:54Z",
+        "expires": "2027-01-05T11:00:54.000Z",
+        "confidence": "Official",
+        "countries": [
+          "IN"
+        ],
+        "level": "Experienced"
+      }
+    ]
+  },
+  {
+    "name": "MongoDB",
+    "website": "https://www.mongodb.com/",
+    "careers": "https://www.mongodb.com/company/careers",
+    "industry": "Databases",
+    "focus": "Document databases and application migration engineering",
+    "domains": [
+      "MongoDB",
+      "Backend"
+    ],
+    "technologies": [
+      "MongoDB"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "locations": [
+      "Bengaluru"
+    ],
+    "sources": [
+      "https://www.mongodb.com/company/careers",
+      "https://www.mongodb.com/careers/jobs/8143980"
+    ],
+    "observed": "2026-12-22T11:00:54Z",
+    "verified": true,
+    "signals": [
+      {
+        "type": "Vacancy",
+        "excerpt": "Application Engineer with a Bengaluru hybrid arrangement",
+        "source": "https://www.mongodb.com/careers/jobs/8143980",
+        "observed": "2026-12-22T11:00:54Z",
+        "expires": "2027-01-05T11:00:54.000Z",
+        "confidence": "Official",
+        "countries": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Elastic",
+    "website": "https://www.elastic.co/",
+    "careers": "https://www.elastic.co/careers",
+    "industry": "Search infrastructure",
+    "focus": "Elasticsearch, distributed search and infrastructure observability",
+    "domains": [
+      "Distributed systems",
+      "Search",
+      "Java"
+    ],
+    "technologies": [
+      "Java",
+      "Elasticsearch"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "locations": [
+      "Bangalore",
+      "Mumbai"
+    ],
+    "sources": [
+      "https://www.elastic.co/careers",
+      "https://jobs.elastic.co/jobs/country/india"
+    ],
+    "observed": "2026-12-22T11:00:54Z",
+    "verified": true,
+    "signals": [
+      {
+        "type": "Hiring",
+        "excerpt": "The India jobs page showed 16 results across functions",
+        "source": "https://jobs.elastic.co/jobs/country/india",
+        "observed": "2026-12-22T11:00:54Z",
+        "expires": "2027-01-05T11:00:54.000Z",
+        "confidence": "Official",
+        "countries": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Databricks",
+    "website": "https://www.databricks.com/",
+    "careers": "https://www.databricks.com/company/careers",
+    "industry": "Data infrastructure",
+    "focus": "Data engineering, ingestion systems and AI infrastructure",
+    "domains": [
+      "AI infrastructure",
+      "Distributed systems"
+    ],
+    "technologies": [
+      "Data infrastructure"
+    ],
+    "countries": [
+      "IN",
+      "US"
+    ],
+    "locations": [
+      "Bengaluru",
+      "San Francisco"
+    ],
+    "sources": [
+      "https://www.databricks.com/company/careers",
+      "https://www.databricks.com/blog/brickster-voices-meet-clara-kurian",
+      "https://www.databricks.com/company/careers/open-positions"
+    ],
+    "observed": "2026-12-22T11:00:54Z",
+    "verified": true,
+    "signals": [
+      {
+        "type": "Internship",
+        "excerpt": "Company engineering blog describes its first Bengaluru intern program",
+        "source": "https://www.databricks.com/blog/brickster-voices-meet-clara-kurian",
+        "observed": "2026-12-22T11:00:54Z",
+        "expires": "2027-03-22T11:00:54.000Z",
+        "confidence": "Official",
+        "published": "2026-10-12",
+        "countries": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Cloudflare",
+    "website": "https://www.cloudflare.com/",
+    "careers": "https://www.cloudflare.com/careers/",
+    "industry": "Internet infrastructure",
+    "focus": "Developer platform, network services and application security",
+    "domains": [
+      "Networking",
+      "Developer tools",
+      "Security"
+    ],
+    "technologies": [],
+    "countries": [
+      "IN",
+      "US",
+      "GB",
+      "PT"
+    ],
+    "locations": [
+      "Bengaluru",
+      "Austin",
+      "London",
+      "Lisbon"
+    ],
+    "sources": [
+      "https://www.cloudflare.com/careers/",
+      "https://www.cloudflare.com/vi-vn/careers/jobs/"
+    ],
+    "observed": "2026-12-22T11:00:54Z",
+    "verified": true,
+    "signals": [
+      {
+        "type": "Vacancy",
+        "excerpt": "Software Engineer, Application Security listed across US and European locations",
+        "source": "https://www.cloudflare.com/vi-vn/careers/jobs/",
+        "observed": "2026-12-22T11:00:54Z",
+        "expires": "2027-01-05T11:00:54.000Z",
+        "confidence": "Official",
+        "countries": [
+          "US",
+          "PT",
+          "GB"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "NVIDIA",
+    "website": "https://www.nvidia.com/",
+    "careers": "https://www.nvidia.com/en-us/about-nvidia/careers/",
+    "industry": "Accelerated computing",
+    "focus": "Chips, systems and software for graphics and AI",
+    "domains": [
+      "Computer graphics",
+      "AI infrastructure"
+    ],
+    "technologies": [],
+    "countries": [
+      "IN",
+      "JP"
+    ],
+    "locations": [
+      "Bangalore",
+      "Mumbai"
+    ],
+    "sources": [
+      "https://www.nvidia.com/en-us/about-nvidia/careers/",
+      "https://www.nvidia.com/es-la/about-nvidia/contact-information-asia/"
+    ],
+    "observed": "2026-12-22T11:00:54Z",
+    "verified": true,
+    "signals": []
+  },
+  {
+    "name": "Adobe",
+    "website": "https://www.adobe.com/",
+    "careers": "https://www.adobe.com/careers.html",
+    "industry": "Creative software",
+    "focus": "Creative tools and AI-assisted design workflows",
+    "domains": [
+      "Design",
+      "Machine learning"
+    ],
+    "technologies": [
+      "Machine learning"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "locations": [
+      "Noida"
+    ],
+    "sources": [
+      "https://www.adobe.com/careers.html",
+      "https://news.adobe.com/en/apac/news/2026/04/adobe-opens-new-noida-office-expanding-investment-in-india-innovation"
+    ],
+    "observed": "2026-12-22T11:00:54Z",
+    "verified": true,
+    "signals": [
+      {
+        "type": "Expansion",
+        "excerpt": "Adobe announced a new Noida office in May 2026",
+        "source": "https://news.adobe.com/en/apac/news/2026/04/adobe-opens-new-noida-office-expanding-investment-in-india-innovation",
+        "observed": "2026-12-22T11:00:54Z",
+        "expires": "2027-03-22T11:00:54.000Z",
+        "confidence": "Official",
+        "published": "2026-05-08"
+      }
+    ]
+  },
+  {
+    "name": "Unity",
+    "website": "https://unity.com/",
+    "careers": "https://unity.com/careers",
+    "industry": "Game technology",
+    "focus": "A real-time engine for games, 3D collaboration and robotics simulation",
+    "domains": [
+      "3D graphics",
+      "Robotics",
+      "Game development",
+      "Simulation"
+    ],
+    "technologies": [
+      "Unity Engine"
+    ],
+    "countries": [
+      "JP",
+      "IN"
+    ],
+    "locations": [
+      "Tokyo",
+      "Bengaluru"
+    ],
+    "sources": [
+      "https://unity.com/careers",
+      "https://unity.com/addresses"
+    ],
+    "observed": "2026-12-22T11:00:54Z",
+    "verified": true,
+    "signals": []
+  },
+  {
+    "name": "Figma",
+    "website": "https://www.figma.com/",
+    "careers": "https://www.figma.com/careers/",
+    "industry": "Design software",
+    "focus": "Collaborative design and prototyping for product teams",
+    "domains": [
+      "Design"
+    ],
+    "technologies": [],
+    "countries": [
+      "US",
+      "CA"
+    ],
+    "locations": [],
+    "sources": [
+      "https://www.figma.com/careers/"
+    ],
+    "observed": "2026-12-22T11:00:54Z",
+    "verified": true,
+    "signals": [
+      {
+        "type": "Hiring",
+        "excerpt": "Hiring across global hubs and remotely in the US and Canada",
+        "source": "https://www.figma.com/careers/",
+        "observed": "2026-12-22T11:00:54Z",
+        "expires": "2027-01-05T11:00:54.000Z",
+        "confidence": "Official"
+      }
+    ]
+  },
+  {
+    "name": "Canva",
+    "website": "https://www.canva.com/",
+    "careers": "https://www.canva.com/careers/",
+    "industry": "Design software",
+    "focus": "Design and visual communication tools for teams",
+    "domains": [
+      "Design"
+    ],
+    "technologies": [],
+    "countries": [
+      "AU",
+      "GB",
+      "US",
+      "CZ"
+    ],
+    "locations": [
+      "Sydney",
+      "London"
+    ],
+    "sources": [
+      "https://www.canva.com/careers/"
+    ],
+    "observed": "2026-12-22T11:00:54Z",
+    "verified": true,
+    "signals": []
+  },
+  {
+    "name": "Autodesk",
+    "website": "https://www.autodesk.com/",
+    "careers": "https://www.autodesk.com/careers/overview",
+    "industry": "Design software",
+    "focus": "Design and manufacturing software for products, buildings and film",
+    "domains": [
+      "Design",
+      "Backend",
+      "Testing"
+    ],
+    "technologies": [],
+    "countries": [
+      "IN",
+      "SG"
+    ],
+    "locations": [
+      "Pune",
+      "Singapore"
+    ],
+    "sources": [
+      "https://www.autodesk.com/careers/overview",
+      "https://jobs.autodesk.com/careers"
+    ],
+    "observed": "2026-12-22T11:00:54Z",
+    "verified": true,
+    "signals": [
+      {
+        "type": "Vacancy",
+        "excerpt": "Software QA Engineer for backend automation in Pune",
+        "source": "https://jobs.autodesk.com/careers",
+        "observed": "2026-12-22T11:00:54Z",
+        "expires": "2027-01-05T11:00:54.000Z",
+        "confidence": "Official",
+        "countries": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Datadog",
+    "website": "https://datadoghq.com/",
+    "careers": "https://careers.datadoghq.com/",
+    "industry": "Observability",
+    "focus": "Monitoring services for engineering and operations teams",
+    "domains": [
+      "Observability"
+    ],
+    "technologies": [],
+    "countries": [
+      "JP"
+    ],
+    "locations": [
+      "Tokyo (go-to-market office)"
+    ],
+    "sources": [
+      "https://careers.datadoghq.com/",
+      "https://careers.datadoghq.com/tokyo/"
+    ],
+    "observed": "2026-12-22T11:00:54Z",
+    "verified": true,
+    "signals": [
+      {
+        "type": "Hiring",
+        "excerpt": "The global careers page listed 54 engineering positions",
+        "source": "https://careers.datadoghq.com/",
+        "observed": "2026-12-22T11:00:54Z",
+        "expires": "2027-01-05T11:00:54.000Z",
+        "confidence": "Official"
+      }
+    ]
+  },
+  {
+    "name": "Grafana Labs",
+    "website": "https://grafana.com/",
+    "careers": "https://grafana.com/careers/",
+    "industry": "Observability",
+    "focus": "Monitoring and visualization tools for engineering teams",
+    "domains": [
+      "Observability"
+    ],
+    "technologies": [],
+    "countries": [
+      "IN",
+      "US",
+      "GB",
+      "CA",
+      "SG",
+      "AU"
+    ],
+    "locations": [],
+    "sources": [
+      "https://grafana.com/careers/"
+    ],
+    "observed": "2026-12-22T11:00:54Z",
+    "verified": true,
+    "signals": []
+  },
+  {
+    "name": "Pixxel",
+    "website": "https://www.pixxel.space/",
+    "careers": "https://www.pixxel.space/careers",
+    "industry": "Earth observation",
+    "focus": "Hyperspectral imaging and satellite data for monitoring the planet",
+    "domains": [
+      "Earth observation"
+    ],
+    "technologies": [],
+    "countries": [
+      "IN"
+    ],
+    "locations": [
+      "Bengaluru"
+    ],
+    "sources": [
+      "https://www.pixxel.space/careers",
+      "https://www.pixxel.space/news/pixxel-raises-100-million-in-series-c-funding-to-build-the-infrastructure-for-a-changing-planet",
+      "https://www.pixxel.space/contact"
+    ],
+    "observed": "2026-12-22T11:00:54Z",
+    "verified": true,
+    "signals": [
+      {
+        "type": "Funding",
+        "excerpt": "Pixxel announced a $100 million Series C financing round",
+        "source": "https://www.pixxel.space/news/pixxel-raises-100-million-in-series-c-funding-to-build-the-infrastructure-for-a-changing-planet",
+        "observed": "2026-12-22T11:00:54Z",
+        "expires": "2027-03-22T11:00:54.000Z",
+        "confidence": "Official",
+        "published": "2026-09-07"
+      }
+    ]
+  },
+  {
+    "name": "Sarvam AI",
+    "website": "https://www.sarvam.ai/",
+    "careers": "https://www.sarvam.ai/careers",
+    "industry": "AI infrastructure",
+    "focus": "Foundation models, inference systems and enterprise APIs for India",
+    "domains": [
+      "LLM",
+      "API",
+      "Backend",
+      "AI infrastructure"
+    ],
+    "technologies": [
+      "LLM",
+      "API"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "locations": [
+      "Bengaluru",
+      "Mumbai"
+    ],
+    "sources": [
+      "https://www.sarvam.ai/careers"
+    ],
+    "observed": "2026-12-22T11:00:54Z",
+    "verified": true,
+    "signals": [
+      {
+        "type": "Vacancy",
+        "excerpt": "Platform Engineer, AI Infrastructure in Bengaluru",
+        "source": "https://www.sarvam.ai/careers",
+        "observed": "2026-12-22T11:00:54Z",
+        "expires": "2027-01-05T11:00:54.000Z",
+        "confidence": "Official",
+        "countries": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Zoho",
+    "website": "https://www.zoho.com/",
+    "careers": "https://www.zoho.com/careers/",
+    "industry": "Enterprise software",
+    "focus": "Business software and productivity applications",
+    "domains": [
+      "Business software"
+    ],
+    "technologies": [],
+    "countries": [
+      "IN"
+    ],
+    "locations": [
+      "Chennai",
+      "Tenkasi"
+    ],
+    "sources": [
+      "https://www.zoho.com/careers/"
+    ],
+    "observed": "2026-12-22T11:00:54Z",
+    "verified": true,
+    "signals": []
+  },
+  {
+    "name": "Freshworks",
+    "website": "https://www.freshworks.com/",
+    "careers": "https://www.freshworks.com/company/careers/",
+    "industry": "Enterprise software",
+    "focus": "Customer and employee service software and product engineering",
+    "domains": [
+      "Business software"
+    ],
+    "technologies": [],
+    "countries": [
+      "IN"
+    ],
+    "locations": [
+      "Chennai"
+    ],
+    "sources": [
+      "https://www.freshworks.com/company/careers/",
+      "https://www.freshworks.com/company/philanthropy/software-academy/faq/"
+    ],
+    "observed": "2026-12-22T11:00:54Z",
+    "verified": true,
+    "signals": []
+  },
+  {
+    "name": "Rapyuta Robotics",
+    "website": "https://www.rapyuta-robotics.com/",
+    "careers": "https://www.rapyuta-robotics.com/careers/",
+    "industry": "Warehouse robotics",
+    "focus": "Robotic automation and warehouse software",
+    "domains": [
+      "Robotics"
+    ],
+    "technologies": [
+      "rapyuta.io"
+    ],
+    "countries": [
+      "JP",
+      "IN",
+      "US"
+    ],
+    "locations": [
+      "Tokyo",
+      "Osaka",
+      "Chennai",
+      "Chicago"
+    ],
+    "sources": [
+      "https://www.rapyuta-robotics.com/careers/",
+      "https://www.rapyuta-robotics.com/solutions-afl/"
+    ],
+    "observed": "2026-12-22T11:00:54Z",
+    "verified": true,
+    "signals": []
+  },
+  {
+    "name": "Skydio",
+    "website": "https://www.skydio.com/",
+    "careers": "https://www.skydio.com/careers",
+    "industry": "Drone technology",
+    "focus": "Drone surveying, mapping and 3D Scan inspection software",
+    "domains": [
+      "Mapping",
+      "3D reconstruction",
+      "Robotics"
+    ],
+    "technologies": [
+      "3D Scan"
+    ],
+    "countries": [
+      "US"
+    ],
+    "locations": [
+      "San Mateo"
+    ],
+    "sources": [
+      "https://www.skydio.com/careers"
+    ],
+    "observed": "2026-12-22T11:00:54Z",
+    "verified": true,
+    "signals": [
+      {
+        "type": "Vacancy",
+        "excerpt": "Staff Software Engineer, Full Stack in San Mateo",
+        "source": "https://www.skydio.com/careers",
+        "observed": "2026-12-22T11:00:54Z",
+        "expires": "2027-01-05T11:00:54.000Z",
+        "confidence": "Official",
+        "countries": [
+          "US"
+        ],
+        "level": "Experienced"
+      }
+    ]
+  },
+  {
+    "name": "Sakana AI",
+    "website": "https://sakana.ai/",
+    "careers": "https://sakana.ai/careers/",
+    "industry": "AI research",
+    "focus": "Multi-agent language models and applied AI research",
+    "domains": [
+      "LLM",
+      "Machine learning"
+    ],
+    "technologies": [
+      "LLM",
+      "Machine learning"
+    ],
+    "countries": [
+      "JP"
+    ],
+    "locations": [
+      "Tokyo"
+    ],
+    "sources": [
+      "https://sakana.ai/careers/"
+    ],
+    "observed": "2026-12-22T11:00:54Z",
+    "verified": true,
+    "signals": [
+      {
+        "type": "Vacancy",
+        "excerpt": "Applied Research Engineer for product work in Tokyo",
+        "source": "https://sakana.ai/careers/",
+        "observed": "2026-12-22T11:00:54Z",
+        "expires": "2027-01-05T11:00:54.000Z",
+        "confidence": "Official",
+        "countries": [
+          "JP"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "MapTiler",
+    "website": "https://www.maptiler.com/",
+    "careers": "https://www.maptiler.com/jobs/",
+    "industry": "Geospatial software",
+    "focus": "Digital maps and cartography tools for developers",
+    "domains": [
+      "Mapping",
+      "GIS"
+    ],
+    "technologies": [
+      "GIS"
+    ],
+    "countries": [
+      "CH"
+    ],
+    "locations": [],
+    "sources": [
+      "https://www.maptiler.com/jobs/"
+    ],
+    "observed": "2026-12-22T11:00:54Z",
+    "verified": true,
+    "signals": [
+      {
+        "type": "Hiring",
+        "excerpt": "The jobs page invites engineers and cartographers to join",
+        "source": "https://www.maptiler.com/jobs/",
+        "observed": "2026-12-22T11:00:54Z",
+        "expires": "2027-01-05T11:00:54.000Z",
+        "confidence": "Official"
+      }
+    ]
+  },
+  {
+    "name": "Snowflake",
+    "website": "https://snowflake.com/",
+    "careers": "https://careers.snowflake.com/us/en",
+    "industry": "Data infrastructure",
+    "focus": "Cloud data platform and data engineering tools",
+    "domains": [
+      "Cloud",
+      "Data infrastructure"
+    ],
+    "technologies": [],
+    "countries": [
+      "IN"
+    ],
+    "locations": [
+      "Pune",
+      "Bengaluru"
+    ],
+    "sources": [
+      "https://careers.snowflake.com/us/en",
+      "https://www.snowflake.com/en/contact/"
+    ],
+    "observed": "2026-12-22T11:00:54Z",
+    "verified": true,
+    "signals": []
+  },
+  {
+    "name": "Vantor",
+    "website": "https://vantor.com/",
+    "careers": "https://vantor.com/careers/",
+    "industry": "Spatial intelligence",
+    "focus": "Spatial intelligence and mapping from satellite data",
+    "domains": [
+      "Mapping",
+      "Earth observation"
+    ],
+    "technologies": [],
+    "countries": [
+      "IN",
+      "JP",
+      "SG",
+      "SE",
+      "GB"
+    ],
+    "locations": [],
+    "sources": [
+      "https://vantor.com/careers/"
+    ],
+    "observed": "2026-12-22T11:00:54Z",
+    "verified": true,
+    "signals": []
+  }
+]

@@ -1,0 +1,1478 @@
+{
+  "version": "6",
+  "dialect": "sqlite",
+  "id": "91149753-e69d-4b3c-beb9-32952a066629",
+  "prevId": "6415dd42-1e4c-4f01-af5d-fe551ddccdc0",
+  "tables": {
+    "application_events": {
+      "name": "application_events",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "application_id": {
+          "name": "application_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "event_type": {
+          "name": "event_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "occurred_at": {
+          "name": "occurred_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "note": {
+          "name": "note",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "application_events_app_time_idx": {
+          "name": "application_events_app_time_idx",
+          "columns": [
+            "application_id",
+            "occurred_at",
+            "id"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "application_events_application_id_applications_id_fk": {
+          "name": "application_events_application_id_applications_id_fk",
+          "tableFrom": "application_events",
+          "tableTo": "applications",
+          "columnsFrom": [
+            "application_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "application_events_type_check": {
+          "name": "application_events_type_check",
+          "value": "\"application_events\".\"event_type\" IN ('submitted', 'assessment', 'interview', 'rejected', 'offer', 'withdrawn')"
+        }
+      }
+    },
+    "applications": {
+      "name": "applications",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "opportunity_id": {
+          "name": "opportunity_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "submitted_at": {
+          "name": "submitted_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "applications_opportunity_uidx": {
+          "name": "applications_opportunity_uidx",
+          "columns": [
+            "opportunity_id"
+          ],
+          "isUnique": true
+        },
+        "applications_status_idx": {
+          "name": "applications_status_idx",
+          "columns": [
+            "status"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "applications_opportunity_id_opportunities_id_fk": {
+          "name": "applications_opportunity_id_opportunities_id_fk",
+          "tableFrom": "applications",
+          "tableTo": "opportunities",
+          "columnsFrom": [
+            "opportunity_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "applications_status_check": {
+          "name": "applications_status_check",
+          "value": "\"applications\".\"status\" IN ('submitted', 'assessment', 'interview', 'rejected', 'offer', 'withdrawn')"
+        }
+      }
+    },
+    "companies": {
+      "name": "companies",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "display_name": {
+          "name": "display_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "normalized_name": {
+          "name": "normalized_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "official_domain": {
+          "name": "official_domain",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "verification_status": {
+          "name": "verification_status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'unverified'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "companies_normalized_name_uidx": {
+          "name": "companies_normalized_name_uidx",
+          "columns": [
+            "normalized_name"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "companies_display_name_nonempty": {
+          "name": "companies_display_name_nonempty",
+          "value": "length(trim(\"companies\".\"display_name\")) > 0"
+        },
+        "companies_normalized_name_nonempty": {
+          "name": "companies_normalized_name_nonempty",
+          "value": "length(trim(\"companies\".\"normalized_name\")) > 0"
+        },
+        "companies_verification_status_check": {
+          "name": "companies_verification_status_check",
+          "value": "\"companies\".\"verification_status\" IN ('unverified', 'verified', 'conflict')"
+        }
+      }
+    },
+    "discovery_runs": {
+      "name": "discovery_runs",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "source_id": {
+          "name": "source_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "retrieved_at": {
+          "name": "retrieved_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "imported_at": {
+          "name": "imported_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "capture_fingerprint": {
+          "name": "capture_fingerprint",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "total_returned": {
+          "name": "total_returned",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 0
+        },
+        "valid_count": {
+          "name": "valid_count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 0
+        },
+        "rejected_count": {
+          "name": "rejected_count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 0
+        },
+        "duration_ms": {
+          "name": "duration_ms",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "error_code": {
+          "name": "error_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "error_message": {
+          "name": "error_message",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "error_status_code": {
+          "name": "error_status_code",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "discovery_runs_fingerprint_uidx": {
+          "name": "discovery_runs_fingerprint_uidx",
+          "columns": [
+            "capture_fingerprint"
+          ],
+          "isUnique": true
+        },
+        "discovery_runs_source_retrieved_idx": {
+          "name": "discovery_runs_source_retrieved_idx",
+          "columns": [
+            "source_id",
+            "retrieved_at"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "discovery_runs_source_id_discovery_sources_id_fk": {
+          "name": "discovery_runs_source_id_discovery_sources_id_fk",
+          "tableFrom": "discovery_runs",
+          "tableTo": "discovery_sources",
+          "columnsFrom": [
+            "source_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "discovery_runs_status_check": {
+          "name": "discovery_runs_status_check",
+          "value": "\"discovery_runs\".\"status\" IN ('success', 'partial', 'failed')"
+        },
+        "discovery_runs_counts_nonneg": {
+          "name": "discovery_runs_counts_nonneg",
+          "value": "\"discovery_runs\".\"total_returned\" >= 0 AND \"discovery_runs\".\"valid_count\" >= 0 AND \"discovery_runs\".\"rejected_count\" >= 0"
+        },
+        "discovery_runs_fingerprint_len": {
+          "name": "discovery_runs_fingerprint_len",
+          "value": "length(\"discovery_runs\".\"capture_fingerprint\") = 64"
+        }
+      }
+    },
+    "discovery_sources": {
+      "name": "discovery_sources",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "company_key": {
+          "name": "company_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "display_name": {
+          "name": "display_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "provider": {
+          "name": "provider",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "board_token": {
+          "name": "board_token",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "official_domain": {
+          "name": "official_domain",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "careers_url": {
+          "name": "careers_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "mapping_provenance": {
+          "name": "mapping_provenance",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "mapping_reviewed_at": {
+          "name": "mapping_reviewed_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "discovery_sources_provider_token_uidx": {
+          "name": "discovery_sources_provider_token_uidx",
+          "columns": [
+            "provider",
+            "board_token"
+          ],
+          "isUnique": true
+        },
+        "discovery_sources_company_key_uidx": {
+          "name": "discovery_sources_company_key_uidx",
+          "columns": [
+            "company_key"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "discovery_sources_company_key_nonempty": {
+          "name": "discovery_sources_company_key_nonempty",
+          "value": "length(trim(\"discovery_sources\".\"company_key\")) > 0"
+        },
+        "discovery_sources_provider_nonempty": {
+          "name": "discovery_sources_provider_nonempty",
+          "value": "length(trim(\"discovery_sources\".\"provider\")) > 0"
+        },
+        "discovery_sources_token_nonempty": {
+          "name": "discovery_sources_token_nonempty",
+          "value": "length(trim(\"discovery_sources\".\"board_token\")) > 0"
+        }
+      }
+    },
+    "evaluations": {
+      "name": "evaluations",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "snapshot_id": {
+          "name": "snapshot_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "decision": {
+          "name": "decision",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "reasons_json": {
+          "name": "reasons_json",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "questions_json": {
+          "name": "questions_json",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "matches_json": {
+          "name": "matches_json",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "gaps_json": {
+          "name": "gaps_json",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "policy_version": {
+          "name": "policy_version",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "profile_version": {
+          "name": "profile_version",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "evaluated_at": {
+          "name": "evaluated_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "evaluations_snapshot_idx": {
+          "name": "evaluations_snapshot_idx",
+          "columns": [
+            "snapshot_id"
+          ],
+          "isUnique": false
+        },
+        "evaluations_decision_idx": {
+          "name": "evaluations_decision_idx",
+          "columns": [
+            "decision"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "evaluations_snapshot_id_job_snapshots_id_fk": {
+          "name": "evaluations_snapshot_id_job_snapshots_id_fk",
+          "tableFrom": "evaluations",
+          "tableTo": "job_snapshots",
+          "columnsFrom": [
+            "snapshot_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "evaluations_decision_check": {
+          "name": "evaluations_decision_check",
+          "value": "\"evaluations\".\"decision\" IN ('SHORTLIST', 'REVIEW', 'BLOCK', 'DUPLICATE', 'SKIP', 'ALREADY_APPLIED')"
+        },
+        "evaluations_policy_version_nonempty": {
+          "name": "evaluations_policy_version_nonempty",
+          "value": "length(trim(\"evaluations\".\"policy_version\")) > 0"
+        }
+      }
+    },
+    "job_snapshots": {
+      "name": "job_snapshots",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "opportunity_id": {
+          "name": "opportunity_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "payload_json": {
+          "name": "payload_json",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "content_hash": {
+          "name": "content_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "captured_at": {
+          "name": "captured_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "job_snapshots_opp_version_uidx": {
+          "name": "job_snapshots_opp_version_uidx",
+          "columns": [
+            "opportunity_id",
+            "version"
+          ],
+          "isUnique": true
+        },
+        "job_snapshots_content_hash_idx": {
+          "name": "job_snapshots_content_hash_idx",
+          "columns": [
+            "content_hash"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "job_snapshots_opportunity_id_opportunities_id_fk": {
+          "name": "job_snapshots_opportunity_id_opportunities_id_fk",
+          "tableFrom": "job_snapshots",
+          "tableTo": "opportunities",
+          "columnsFrom": [
+            "opportunity_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "job_snapshots_version_positive": {
+          "name": "job_snapshots_version_positive",
+          "value": "\"job_snapshots\".\"version\" >= 1"
+        },
+        "job_snapshots_content_hash_nonempty": {
+          "name": "job_snapshots_content_hash_nonempty",
+          "value": "length(\"job_snapshots\".\"content_hash\") = 64"
+        }
+      }
+    },
+    "normalized_postings": {
+      "name": "normalized_postings",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "posting_version_id": {
+          "name": "posting_version_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "normalizer_version": {
+          "name": "normalizer_version",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "clean_title": {
+          "name": "clean_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "matching_title": {
+          "name": "matching_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "clean_description": {
+          "name": "clean_description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "detected_sections_json": {
+          "name": "detected_sections_json",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "description_length": {
+          "name": "description_length",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "location_json": {
+          "name": "location_json",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "countries_json": {
+          "name": "countries_json",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "cities_json": {
+          "name": "cities_json",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "work_mode": {
+          "name": "work_mode",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "location_resolution_status": {
+          "name": "location_resolution_status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "employment_type": {
+          "name": "employment_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "career_stage": {
+          "name": "career_stage",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "seniority": {
+          "name": "seniority",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "role_families_json": {
+          "name": "role_families_json",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "evidence_json": {
+          "name": "evidence_json",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "warnings_json": {
+          "name": "warnings_json",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "normalized_at": {
+          "name": "normalized_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "normalized_postings_version_normalizer_uidx": {
+          "name": "normalized_postings_version_normalizer_uidx",
+          "columns": [
+            "posting_version_id",
+            "normalizer_version"
+          ],
+          "isUnique": true
+        },
+        "normalized_postings_normalizer_idx": {
+          "name": "normalized_postings_normalizer_idx",
+          "columns": [
+            "normalizer_version"
+          ],
+          "isUnique": false
+        },
+        "normalized_postings_employment_idx": {
+          "name": "normalized_postings_employment_idx",
+          "columns": [
+            "employment_type"
+          ],
+          "isUnique": false
+        },
+        "normalized_postings_stage_idx": {
+          "name": "normalized_postings_stage_idx",
+          "columns": [
+            "career_stage"
+          ],
+          "isUnique": false
+        },
+        "normalized_postings_work_mode_idx": {
+          "name": "normalized_postings_work_mode_idx",
+          "columns": [
+            "work_mode"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "normalized_postings_posting_version_id_posting_versions_id_fk": {
+          "name": "normalized_postings_posting_version_id_posting_versions_id_fk",
+          "tableFrom": "normalized_postings",
+          "tableTo": "posting_versions",
+          "columnsFrom": [
+            "posting_version_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "normalized_postings_normalizer_nonempty": {
+          "name": "normalized_postings_normalizer_nonempty",
+          "value": "length(trim(\"normalized_postings\".\"normalizer_version\")) > 0"
+        },
+        "normalized_postings_desc_len_nonneg": {
+          "name": "normalized_postings_desc_len_nonneg",
+          "value": "\"normalized_postings\".\"description_length\" >= 0"
+        },
+        "normalized_postings_work_mode_check": {
+          "name": "normalized_postings_work_mode_check",
+          "value": "\"normalized_postings\".\"work_mode\" IN ('onsite', 'hybrid', 'remote', 'unknown')"
+        },
+        "normalized_postings_loc_status_check": {
+          "name": "normalized_postings_loc_status_check",
+          "value": "\"normalized_postings\".\"location_resolution_status\" IN ('resolved', 'partial', 'ambiguous', 'unknown')"
+        },
+        "normalized_postings_emp_type_check": {
+          "name": "normalized_postings_emp_type_check",
+          "value": "\"normalized_postings\".\"employment_type\" IN ('internship', 'full_time', 'part_time', 'contract', 'temporary', 'unknown')"
+        },
+        "normalized_postings_stage_check": {
+          "name": "normalized_postings_stage_check",
+          "value": "\"normalized_postings\".\"career_stage\" IN ('student', 'graduate', 'experienced', 'unknown')"
+        },
+        "normalized_postings_seniority_check": {
+          "name": "normalized_postings_seniority_check",
+          "value": "\"normalized_postings\".\"seniority\" IN ('entry', 'mid', 'senior', 'staff', 'principal', 'lead', 'unknown')"
+        }
+      }
+    },
+    "opportunities": {
+      "name": "opportunities",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "company_id": {
+          "name": "company_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "requisition": {
+          "name": "requisition",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "normalized_requisition": {
+          "name": "normalized_requisition",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "source_url": {
+          "name": "source_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "first_seen_at": {
+          "name": "first_seen_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "last_seen_at": {
+          "name": "last_seen_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "lifecycle_status": {
+          "name": "lifecycle_status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'unknown'"
+        }
+      },
+      "indexes": {
+        "opportunities_company_req_uidx": {
+          "name": "opportunities_company_req_uidx",
+          "columns": [
+            "company_id",
+            "normalized_requisition"
+          ],
+          "isUnique": true
+        },
+        "opportunities_company_idx": {
+          "name": "opportunities_company_idx",
+          "columns": [
+            "company_id"
+          ],
+          "isUnique": false
+        },
+        "opportunities_lifecycle_idx": {
+          "name": "opportunities_lifecycle_idx",
+          "columns": [
+            "lifecycle_status"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "opportunities_company_id_companies_id_fk": {
+          "name": "opportunities_company_id_companies_id_fk",
+          "tableFrom": "opportunities",
+          "tableTo": "companies",
+          "columnsFrom": [
+            "company_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "opportunities_requisition_nonempty": {
+          "name": "opportunities_requisition_nonempty",
+          "value": "length(trim(\"opportunities\".\"requisition\")) > 0"
+        },
+        "opportunities_norm_req_nonempty": {
+          "name": "opportunities_norm_req_nonempty",
+          "value": "length(trim(\"opportunities\".\"normalized_requisition\")) > 0"
+        },
+        "opportunities_lifecycle_status_check": {
+          "name": "opportunities_lifecycle_status_check",
+          "value": "\"opportunities\".\"lifecycle_status\" IN ('active', 'closed', 'unknown')"
+        }
+      }
+    },
+    "posting_observations": {
+      "name": "posting_observations",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "discovery_run_id": {
+          "name": "discovery_run_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "source_posting_id": {
+          "name": "source_posting_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "posting_version_id": {
+          "name": "posting_version_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "posting_observations_run_posting_uidx": {
+          "name": "posting_observations_run_posting_uidx",
+          "columns": [
+            "discovery_run_id",
+            "source_posting_id"
+          ],
+          "isUnique": true
+        },
+        "posting_observations_version_idx": {
+          "name": "posting_observations_version_idx",
+          "columns": [
+            "posting_version_id"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "posting_observations_discovery_run_id_discovery_runs_id_fk": {
+          "name": "posting_observations_discovery_run_id_discovery_runs_id_fk",
+          "tableFrom": "posting_observations",
+          "tableTo": "discovery_runs",
+          "columnsFrom": [
+            "discovery_run_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "posting_observations_source_posting_id_source_postings_id_fk": {
+          "name": "posting_observations_source_posting_id_source_postings_id_fk",
+          "tableFrom": "posting_observations",
+          "tableTo": "source_postings",
+          "columnsFrom": [
+            "source_posting_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "posting_observations_version_posting_fk": {
+          "name": "posting_observations_version_posting_fk",
+          "tableFrom": "posting_observations",
+          "tableTo": "posting_versions",
+          "columnsFrom": [
+            "posting_version_id",
+            "source_posting_id"
+          ],
+          "columnsTo": [
+            "id",
+            "source_posting_id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "posting_versions": {
+      "name": "posting_versions",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "source_posting_id": {
+          "name": "source_posting_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "content_hash": {
+          "name": "content_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "captured_at": {
+          "name": "captured_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "external_posting_id": {
+          "name": "external_posting_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "internal_job_id": {
+          "name": "internal_job_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "requisition_id": {
+          "name": "requisition_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "posting_url": {
+          "name": "posting_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "title": {
+          "name": "title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "location_text": {
+          "name": "location_text",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "description_html": {
+          "name": "description_html",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "departments_json": {
+          "name": "departments_json",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "offices_json": {
+          "name": "offices_json",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "metadata_json": {
+          "name": "metadata_json",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "raw_payload_json": {
+          "name": "raw_payload_json",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "posting_versions_posting_version_uidx": {
+          "name": "posting_versions_posting_version_uidx",
+          "columns": [
+            "source_posting_id",
+            "version"
+          ],
+          "isUnique": true
+        },
+        "posting_versions_id_posting_uidx": {
+          "name": "posting_versions_id_posting_uidx",
+          "columns": [
+            "id",
+            "source_posting_id"
+          ],
+          "isUnique": true
+        },
+        "posting_versions_content_hash_idx": {
+          "name": "posting_versions_content_hash_idx",
+          "columns": [
+            "content_hash"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "posting_versions_source_posting_id_source_postings_id_fk": {
+          "name": "posting_versions_source_posting_id_source_postings_id_fk",
+          "tableFrom": "posting_versions",
+          "tableTo": "source_postings",
+          "columnsFrom": [
+            "source_posting_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "posting_versions_version_positive": {
+          "name": "posting_versions_version_positive",
+          "value": "\"posting_versions\".\"version\" >= 1"
+        },
+        "posting_versions_content_hash_len": {
+          "name": "posting_versions_content_hash_len",
+          "value": "length(\"posting_versions\".\"content_hash\") = 64"
+        },
+        "posting_versions_title_nonempty": {
+          "name": "posting_versions_title_nonempty",
+          "value": "length(trim(\"posting_versions\".\"title\")) > 0"
+        }
+      }
+    },
+    "source_postings": {
+      "name": "source_postings",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "source_id": {
+          "name": "source_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "external_posting_id": {
+          "name": "external_posting_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "internal_job_id": {
+          "name": "internal_job_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "requisition_id": {
+          "name": "requisition_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "posting_url": {
+          "name": "posting_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "first_seen_at": {
+          "name": "first_seen_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "last_seen_at": {
+          "name": "last_seen_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "latest_published_at": {
+          "name": "latest_published_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "latest_updated_at": {
+          "name": "latest_updated_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "last_content_changed_at": {
+          "name": "last_content_changed_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "source_postings_source_external_uidx": {
+          "name": "source_postings_source_external_uidx",
+          "columns": [
+            "source_id",
+            "external_posting_id"
+          ],
+          "isUnique": true
+        },
+        "source_postings_source_internal_idx": {
+          "name": "source_postings_source_internal_idx",
+          "columns": [
+            "source_id",
+            "internal_job_id"
+          ],
+          "isUnique": false
+        },
+        "source_postings_source_req_idx": {
+          "name": "source_postings_source_req_idx",
+          "columns": [
+            "source_id",
+            "requisition_id"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "source_postings_source_id_discovery_sources_id_fk": {
+          "name": "source_postings_source_id_discovery_sources_id_fk",
+          "tableFrom": "source_postings",
+          "tableTo": "discovery_sources",
+          "columnsFrom": [
+            "source_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "source_postings_external_id_nonempty": {
+          "name": "source_postings_external_id_nonempty",
+          "value": "length(trim(\"source_postings\".\"external_posting_id\")) > 0"
+        }
+      }
+    }
+  },
+  "views": {},
+  "enums": {},
+  "_meta": {
+    "schemas": {},
+    "tables": {},
+    "columns": {}
+  },
+  "internal": {
+    "indexes": {}
+  }
+}

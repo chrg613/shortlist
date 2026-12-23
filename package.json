@@ -1,0 +1,57 @@
+{
+  "name": "shortlist",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "triage": "node dist/src/cli.js",
+    "companies:import": "node dist/src/hunter/storage.js",
+    "discover": "node dist/src/discovery/cli.js",
+    "discovery:import": "node dist/src/discovery/import-cli.js",
+    "discovery:stats": "node dist/src/discovery/stats-cli.js",
+    "discovery:normalize": "node dist/src/discovery/normalization/cli.js normalize",
+    "discovery:normalized-stats": "node dist/src/discovery/normalization/cli.js stats",
+    "discovery:normalized-list": "node dist/src/discovery/normalization/cli.js list",
+    "discovery:refresh": "node dist/src/discovery/refresh-cli.js",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node dist/src/db/migrate.js",
+    "db:seed:demo": "node dist/src/db/seed-demo.js",
+    "start": "NODE_ENV=production node dist/src/api/server.js",
+    "build:hosted": "npm run build && npm --prefix web run build",
+    "api:start": "node --import ./dist/src/backend-env.js dist/src/api/server.js",
+    "api:demo": "node --import ./dist/src/backend-env.js dist/src/api/server.js --demo",
+    "test:e2e": "npm run build:hosted && node e2e/run-e2e.mjs",
+    "test:e2e:headed": "npm run build && node e2e/run-e2e.mjs --headed",
+    "test:e2e:screenshots": "npm run build && node e2e/run-e2e.mjs --screenshots",
+    "ai:check": "npm run build && node --import ./dist/src/backend-env.js dist/src/analysis/check.js",
+    "benchmark:offline": "npm run build && node --import ./dist/src/backend-env.js dist/src/analysis/benchmark.js",
+    "benchmark:live": "npm run build && node --import ./dist/src/backend-env.js dist/src/analysis/benchmark.js --live",
+    "check:all": "npm run typecheck && npm test && npm --prefix web run typecheck && npm --prefix web run build && npm run test:e2e"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "dependencies": {
+    "@google/genai": "^2.32.0",
+    "better-sqlite3": "^12.11.1",
+    "drizzle-orm": "^0.45.4",
+    "fastify": "^5.12.10",
+    "html-to-text": "^10.0.1",
+    "playwright": "1.66.1",
+    "postgres": "^4.3.0",
+    "unpdf": "^1.7.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@playwright/test": "^1.66.1",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/html-to-text": "^9.0.4",
+    "@types/node": "^26.6.12",
+    "drizzle-kit": "^0.31.11",
+    "typescript": "^7.1.2"
+  }
+}

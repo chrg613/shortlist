@@ -1,0 +1,86 @@
+[
+  {
+    "companyKey": "enterpret",
+    "displayName": "Enterpret",
+    "provider": "greenhouse",
+    "boardToken": "enterpret",
+    "officialDomain": "enterpret.com",
+    "careersUrl": "https://www.enterpret.com/careers",
+    "targetMarkets": ["IN"],
+    "enabled": true,
+    "mappingProvenance": "Manually researched public careers page linked to Greenhouse board token.",
+    "mappingReviewedAt": "2026-12-21"
+  },
+  {
+    "companyKey": "polyphony-digital",
+    "displayName": "Polyphony Digital",
+    "provider": "greenhouse",
+    "boardToken": "pdi",
+    "officialDomain": "polyphony.co.jp",
+    "careersUrl": "https://www.polyphony.co.jp/recruit/jobs/1624/",
+    "targetMarkets": ["JP"],
+    "enabled": true,
+    "mappingProvenance": "Manually researched public careers page linked to Greenhouse board token.",
+    "mappingReviewedAt": "2026-12-21"
+  },
+  {
+    "companyKey": "appier",
+    "displayName": "Appier",
+    "provider": "greenhouse",
+    "boardToken": "appier",
+    "officialDomain": "appier.com",
+    "careersUrl": "https://www.appier.com/en/about/career/",
+    "targetMarkets": ["JP"],
+    "enabled": true,
+    "mappingProvenance": "Manually researched public careers page linked to Greenhouse board token.",
+    "mappingReviewedAt": "2026-12-21"
+  },
+  {
+    "companyKey": "razorpay",
+    "displayName": "Razorpay",
+    "provider": "greenhouse",
+    "boardToken": "razorpaysoftwareprivatelimited",
+    "officialDomain": "razorpay.com",
+    "careersUrl": "https://razorpay.com/careers/",
+    "targetMarkets": ["IN"],
+    "enabled": true,
+    "mappingProvenance": "Reviewed employer board mapping supplied for Shortlist.",
+    "mappingReviewedAt": "2026-12-21"
+  },
+  {
+    "companyKey": "singlestore",
+    "displayName": "SingleStore",
+    "provider": "greenhouse",
+    "boardToken": "singlestore",
+    "officialDomain": "singlestore.com",
+    "careersUrl": "https://www.singlestore.com/careers/jobs/",
+    "targetMarkets": ["IN"],
+    "enabled": true,
+    "mappingProvenance": "Reviewed employer board mapping supplied for Shortlist.",
+    "mappingReviewedAt": "2026-12-21"
+  },
+  {
+    "companyKey": "applied-intuition",
+    "displayName": "Applied Intuition",
+    "provider": "ashby",
+    "boardToken": "applied",
+    "officialDomain": "appliedintuition.com",
+    "careersUrl": "https://www.appliedintuition.com/careers",
+    "targetMarkets": ["JP"],
+    "enabled": true,
+    "mappingProvenance": "Reviewed employer board mapping supplied for Shortlist.",
+    "mappingReviewedAt": "2026-12-21"
+  },
+  {
+    "companyKey": "wayve",
+    "displayName": "Wayve",
+    "provider": "ashby",
+    "boardToken": "wayve",
+    "officialDomain": "wayve.ai",
+    "careersUrl": "https://wayve.ai/careers/",
+    "targetMarkets": ["JP"],
+    "enabled": true,
+    "mappingProvenance": "Reviewed employer board mapping supplied for Shortlist.",
+    "mappingReviewedAt": "2026-12-21"
+  }
+]
