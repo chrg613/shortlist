@@ -2,7 +2,7 @@
 
 **[Open Shortlist — Live Beta](https://shortlist-production-c6dbd16e.up.railway.app/)**
 
-Access is currently invitation-only.
+Access is currently free for all.
 
 Local-first discovery, candidate review and deterministic matching with a separate offline triage CLI. Optional public integrations require explicit action.
 
