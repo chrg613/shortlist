@@ -77,13 +77,17 @@ Railway reads `railway.json` at the repository root. It selects the Dockerfile a
 
 ## 4. Refresh and pilot checks
 
-Start with an empty dedicated volume. Never upload local profiles, SQLite files or private exports. When ready for external requests, set `DISCOVERY_UTC=02:30` or another UTC HH:MM and recreate the container with the same volume. After the scheduled time a start catches up once for that UTC day. A SQLite day claim prevents duplicates. A crash after claiming may require a manual operator rerun. No public refresh route exists. Only the operator with container access can run a manual refresh after authorizing network use.
+Use one always-on replica, a writable Railway volume mounted at `/state` and `HOSTED_DISCOVERY_PATH=/state/discovery.db`. Never copy a local candidate database into the service. The container creates a writable directory even without a volume. A working health endpoint alone cannot prove persistence. Confirm the mount in Railway and verify that run history and numeric posting IDs survive the next planned restart. A startup warning flags a missing or mismatched Railway volume path.
+
+**Change in this branch** — an absent or blank `DISCOVERY_UTC` schedules daily public board collection at 02:30 UTC. Set `DISCOVERY_UTC=off` before starting this version to prevent outbound discovery. With scheduling enabled, empty storage triggers an immediate first attempt. Otherwise a missed slot catches up after startup. An early bootstrap counts as that day's attempt. Failed sources do not cancel other sources. A daily SQLite claim suppresses duplicates and an unfinished claim becomes retryable after one hour. Check the startup schedule and aggregate results in logs.
+
+For an extra refresh, only an operator with container shell access should signal the running Node process. First verify the deployed version includes the SIGUSR2 handler, scheduling is enabled and the Node process is serving requests. Sending this signal to an earlier build may terminate it. On the current Dockerfile the default Node command runs as PID 1. Check the command before signaling. If the platform wraps Node, use its actual PID.
 
 ```sh
-docker exec shortlist node dist/src/discovery/refresh-cli.js --db /state/discovery.db
+node -e 'const args=require("node:fs").readFileSync("/proc/1/cmdline","utf8").split("\0"); if(args[1]!=="dist/src/api/server.js")process.exit(1); process.kill(1,"SIGUSR2")'
 ```
 
-Avoid concurrent manual runs. Scheduled raw captures are temporary. The manual CLI stores public captures under its working directory. Last seen and first seen describe observation by Shortlist, not an employer publication date or a guarantee the vacancy remains open. After three days without observation a listing is marked unverified. Review the scheduled run counts in logs and `beta_runs` on the shared volume. Protect and back up the volume because saved matches and document targets refer to posting identities.
+There is no HTTP refresh endpoint. Requests during another run or within five minutes of a start are ignored. Operators cannot supply board URLs, SQL or output paths through this mechanism. Raw public captures are temporary. Check `beta_runs` for timing and aggregate counts and `beta_source_status` for interrupted or failed boards. Keep backups of the volume because document targets use posting identities. Active counts use the most recent successful or partial board capture within 72 hours. Removed jobs remain in history. A recent observation cannot guarantee availability.
 
 1. Test one Google and one email identity on the hosted origin. Confirm a third uninvited account cannot enroll. Verify that consent gates access, sessions survive reload, and two browser profiles cannot exchange draft IDs, PDF data, history, feedback or exports. Test deletion using a disposable account. Confirm the Auth user and private rows disappear before onboarding students.
 2. Review private feedback in SQL Editor with an authorized operator. Set optional `BETA_REPOSITORY` and `BETA_ISSUES` to plain GitHub project and issue URLs without query strings. These never include user context.

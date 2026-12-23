@@ -1,3 +1,4 @@
+import {activePostingIds} from "../api/services/discovery.js";
 import {workspace} from "../hosted/store.js";
 import { DEFAULT_DEMO_DB_PATH } from "../db/client.js";
 import { resolve } from "node:path";
@@ -99,7 +100,12 @@ export function registerProfile(app: FastifyInstance, directory: string, history
   }
   app.get("/api/profile/plan",async()=>{
     const {revision,profile}=current();
-    return {revision,...plan(profile??{claims:[],preferences:{}},discovery?prep.mark(readJobs(discovery)):[],loadDirectory())};
+    const active=discovery&&hosted?activePostingIds(discovery):null;
+    const jobs=discovery?readJobs(discovery):[];
+    const currentJobs=active?jobs.filter(j=>active.has(j.id)):jobs;
+    const result=plan(profile??{claims:[],preferences:{}},prep.mark(currentJobs),loadDirectory());
+    if(jobs.length&&!currentJobs.length)result.coverage="Collected jobs need a fresh employer observation. No active sample yet.";
+    return {revision,...result};
   });
   app.put("/api/profile/plan",async request=>{
     const parsed=z.strictObject({revision,career:careerSchema}).safeParse(request.body);

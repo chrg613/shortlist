@@ -48,15 +48,16 @@ export function generate(profile:Profile|null,target:Target,bank:Record<string,s
     const section=c.field==="Expected graduation"?"Education":c.field==="Contributions"?"Projects":
       ["Internships","Employment"].includes(c.field)?"Experience":c.field;
     if(!affirmed(c.value))continue;
+    if(section==="Projects"&&/^(?:https?:\/\/|github\.com\/|[\w.-]+\/[\w.-]+$)/i.test(c.value.trim()))continue;
     add(section,c.field==="Expected graduation"?"Expected graduation · "+c.value:c.value,c.field+" · "+c.reference);
     if(section==="Experience") employment.push(c.value);
   }
   if(profile && "entities" in profile) for(const [i,e] of profile.entities.entries()){
-    if(e.review!=="approved"||e.method==="inferred")continue;
+    if(e.review!=="approved"||(e.method==="inferred"&&e.kind!=="Education"))continue;
     const ref=e.kind+" "+(i+1)+" · "+e.evidence.map(s=>s.reference).join(", ");
     switch(e.kind){
       case "Education":{
-        const d=e.details;
+        const d=e.method==="inferred"?{...e.details,expectedGraduation:undefined}:e.details;
         if(d.expectedGraduation) years.push(d.expectedGraduation);
         add(e.kind,[join(d.institution,d.degree,d.specialization),join(d.startYear&&"Started "+d.startYear,d.expectedGraduation&&"Expected graduation "+d.expectedGraduation,d.cgpa&&"GPA "+d.cgpa,d.location),d.coursework?.length?"Coursework · "+d.coursework.join(", "):""].filter(Boolean).join("\n"),ref);break;
       }
@@ -71,11 +72,26 @@ export function generate(profile:Profile|null,target:Target,bank:Record<string,s
       case "Projects":{
         const d=e.details;
         const technologies=[...new Set([...approvedStack(d.technologies,d.description),...e.evidence.flatMap(s=>s.source==="github"?s.confirmedExperience:[])])];
-        const text=[join(d.name,d.subtitle,d.year,d.organization,d.status),stack(approvedStack(technologies,d.description)).join(", "),...select(d.description).map(b=>"• "+b),d.repositoryUrl].filter(Boolean).join("\n");
+        const cleanLabel=(value?:string)=>value?.replace(/https?:\/\/\S+/gi,"").trim();
+        const bullets=select(d.description).map(v=>cleanLabel(v)).filter(v=>v&&v!==d.name&&!/^[\w.-]+\/[\w.-]+$/.test(v));
+        const tools=stack(approvedStack(technologies,d.description));
+        if(!bullets.length&&!cleanLabel(d.subtitle)&&(!tools.length||e.evidence.some(s=>s.source==="github"))){
+          const confirmed=stack(approvedStack(e.evidence.flatMap(s=>s.source==="github"?s.confirmedExperience:[]),d.description));
+          if(confirmed.length)add("Technical skills",confirmed.join(", ")+" · Project tools",ref);
+          break;
+        }
+        const text=[join(cleanLabel(d.name),cleanLabel(d.subtitle),d.year,d.organization,d.status),tools.join(", "),...bullets.map(b=>"• "+b)].filter(Boolean).join("\n");
         add(e.kind,text,ref,relevance(stack(approvedStack(technologies,d.description)).join(", ")+"\n"+select(d.description).join("\n"))+(d.name&&target.projects?.includes(d.name)?1:0));
         break;
       }
-      case "Skills": for(const v of Object.values(e.details).flat()) if(v&&affirmed(v))add("Technical skills",relevance(v)?expand(v):v,ref);break;
+      case "Skills":{
+        const labels:Record<string,string>={programmingLanguages:"Languages",frameworks:"Frameworks",databases:"Databases",developerTools:"Developer tools",machineLearning:"Machine learning",coreCS:"Computer science",other:"Other"};
+        for(const [category,items] of Object.entries(e.details)){
+          const list=[...new Set((items??[]).filter(affirmed).sort((a,b)=>relevance(b)-relevance(a)))];
+          if(list.length)add("Technical skills",list.join(", ")+" · "+labels[category],ref,relevance(list.join(", ")));
+        }
+        break;
+      }
       case "Achievements":{const d=e.details;add(e.kind,[join(d.title,d.organization,d.year,d.result),...d.description??[]].join("\n"),ref);break;}
       case "Languages":add(e.kind,join(e.details.language,e.details.proficiency),ref);break;
     }

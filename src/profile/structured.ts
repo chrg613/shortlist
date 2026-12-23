@@ -16,9 +16,9 @@ const sections: [Kind, RegExp][] = [
   ["Languages", /^(?:(?:spoken|human|natural) )?(?:languages|言語)$/i],
 ];
 const bullet = /^(?:[•●◦▪‣◆➢\uf0b7]|[-*–]\s+|\d+[.)]\s+)\s*/;
-const date = /(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+)?(?:19|20)\d{2}/i;
+const date = /(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?[\s,/-]+|(?:0?[1-9]|1[0-2])[/.-])?(?:19|20)\d{2}/i;
 const range = new RegExp("(" + date.source +
-  ")\\s*(?:[-–—]|to)\\s*(" + date.source + "|present|current|ongoing)", "i");
+  ")\\s*(?:[-–—−]|to)\\s*(" + date.source + "|present|current|ongoing)", "i");
 const tech = /^(?:tech(?:nologies)?(?: stack)?|tools(?: used)?|stack|built with|skills used|technologies used|tech stack used|languages? used)\s*[:：-]\s*/i;
 const year = /\b(?:19|20)\d{2}\b/;
 const status = /\b(?:in[- ]progress|ongoing|under development|completed)\b/i;
@@ -69,7 +69,7 @@ function groups(kind: Kind, lines: Line[]): Line[][] {
         body && (!!gap || /[|–—]| \- /.test(v) || year.test(v) || status.test(v) || bullet.test(next) && /^[A-Z]/.test(v));
     }
     if (kind === "Experience" && title && body) {
-      boundary ||= range.test(v) || range.test(next) || !!gap || role.test(next) || /^company:/i.test(v);
+      boundary ||= range.test(v) || range.test(next) || role.test(v) && (!!gap || role.test(next)) || /^company:/i.test(v);
     }
     if (kind === "Education" && last && institution.test(v)) {
       boundary ||= last.some(l => institution.test(l.value)) && (!!gap || range.test(v));
@@ -99,6 +99,7 @@ function parseRecord(kind: Kind, lines: Line[], internship: boolean) {
     } else if (bullet.test(value) && (kind !== "Achievements" || head.length > 0)) {
       bullets.push(value.replace(bullet, ""));
       inBody = true;
+    } else if (inBody && kind==="Experience" && range.test(value)) { head.push(value);
     } else if (inBody) {
       bullets[bullets.length - 1] += " " + value;
     } else if (kind === "Achievements" && head.length && !/^(?:organization|result):/i.test(value)) {
@@ -106,8 +107,9 @@ function parseRecord(kind: Kind, lines: Line[], internship: boolean) {
     } else head.push(value.replace(bullet, ""));
   }
   const header = head.join(" ");
-  const dates = header.match(range);
-  const parts = head.flatMap(line => line.replace(range, "").split(/\s*[|•]\s*|\s+[-–—]\s+|\s{2,}/)).map(clean).filter(Boolean);
+  const sharedYear=header.match(/\b((?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?)\s*[-–—−]\s*((?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?)\s+(20\d{2})/i);
+  const dates = header.match(range) ?? (sharedYear?[sharedYear[0],sharedYear[1]+" "+sharedYear[3],sharedYear[2]+" "+sharedYear[3]]:undefined);
+  const parts = head.flatMap(line => line.replace(sharedYear?.[0]??range, "").split(/\s*[|•]\s*|\s+[-–—]\s+|\s{2,}/)).map(clean).filter(Boolean);
   if (kind === "Education") {
     const full = lines.map(l => l.value.replace(bullet, "")).join(" ");
     const [main, courses] = full.split(/(?:relevant |key )?coursework\s*[:：-]?\s*/i);

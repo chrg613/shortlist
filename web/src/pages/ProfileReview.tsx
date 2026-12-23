@@ -92,18 +92,18 @@ function merge(first: Row, second: Row): Row {
     values[key] = Array.isArray(value) ? [...new Set([...(Array.isArray(original) ? original : []), ...value])]
       : original && original !== value ? original + " / " + value : value;
   }
-  return { ...first, values, method: "corrected", review: "unreviewed", evidence: [...new Map([...first.evidence, ...second.evidence].map(e => [e.reference, e])).values()] };
+  return { ...first, values, method: first.method==="inferred"||second.method==="inferred"?"inferred":"corrected", review: "unreviewed", evidence: [...new Map([...first.evidence, ...second.evidence].map(e => [e.reference, e])).values()] };
 }
 
 export function EvidenceSummary({ evidence }: { evidence: GithubEvidence }) {
   return <div className="space-y-2 break-words text-sm">
-    <p>Contribution by @{evidence.login} · {evidence.attribution}</p>
+    <p>Commit attribution for @{evidence.login} · {evidence.attribution}</p>
     <details><summary className="cursor-pointer text-accent">Repository sources and technical details</summary>
     <p className="break-all">{evidence.reference} · {evidence.retrievedAt}</p>
     <p>{evidence.fork ? "Fork" : "Not a fork"}{evidence.parent && " of " + evidence.parent}
       {evidence.archived && " · Archived"} · {evidence.reference.split("/")[3]?.toLowerCase() === evidence.login.toLowerCase() ? "Account repository" : "External owner"}</p>
 
-    <p className="text-xs text-ink-secondary">The default branch sample may omit contributions. Ownership and author matches do not prove sole authorship, specific features or proficiency.</p>
+    <p className="text-xs text-ink-secondary">Only commits attributed by GitHub are counted ({evidence.commits.length} sampled). The default branch sample may omit contributions. Ownership and author matches do not prove sole authorship, specific features or proficiency.</p>
     {evidence.commits.length > 0 && <details><summary>Commit references</summary>
       {evidence.commits.map(c => <p key={c.sha} className="break-all">{evidence.reference}/commit/{c.sha} {c.date}</p>)}
     </details>}
@@ -127,8 +127,8 @@ export function Review({ rows, layouts, change }: { rows: Row[]; layouts: Layout
     const isField = contacts.includes(selection as Field);
     const row: Row = { id, section: isField ? "Contact" : selection as Kind,
       review: "unreviewed", method: "manual", values: {},
-      evidence: [{ source: "manual", reference: "Local entry" }] };
-    if (isField) row.claim = { field: selection as Field, value: "", method: "manual", reference: "Local entry",
+      evidence: [{ source: "manual", reference: "Manual entry" }] };
+    if (isField) row.claim = { field: selection as Field, value: "", method: "manual", reference: "Manual entry",
       review: "unreviewed", source: "manual", basis: "self-reported", sharing: "private" };
     change([...rows, row]);
     setOpen([...open, id]);
@@ -160,7 +160,7 @@ export function Review({ rows, layouts, change }: { rows: Row[]; layouts: Layout
           const expanded = open.includes(row.id);
           const replace = (patch: Partial<Row>) => change(rows.map(r => r === row ? { ...r, ...patch } : r));
           const edit = (key: string, value: string | string[]) => replace({ values: { ...row.values, [key]: value },
-            method: row.method === "manual" ? "manual" : "corrected", review: "unreviewed" });
+            method: row.method === "manual" ? "manual" : row.method==="inferred"&&section==="Education"&&key!=="expectedGraduation"?"inferred":"corrected", review: "unreviewed" });
           const fields = row.claim ? [{ key: row.claim.field, list: false }] : layouts[section as Kind];
           return <article key={row.id} className="border-b border-border-subtle p-4 last:border-0">
             <div className="flex flex-wrap items-center gap-3">
@@ -175,6 +175,8 @@ export function Review({ rows, layouts, change }: { rows: Row[]; layouts: Layout
               </button>
               {row.previous && <span className="text-xs text-accent">Reject to restore original</span>}
               <span className={row.review === "approved" ? "text-emerald-700" : "text-ink-muted"}>{row.review}</span>
+              {row.method==="inferred"&&section==="Education"&&row.values.expectedGraduation&&
+                <button type="button" className={button} onClick={()=>replace({method:"corrected",review:"approved"})}>Confirm graduation {row.values.expectedGraduation} and approve</button>}
               <button type="button" className={button} disabled={!valid(row) || row.review === "approved"} onClick={() => replace({ review: "approved" })}>Approve</button>
               <button type="button" className="text-red-700 disabled:opacity-40" disabled={row.review === "rejected"} onClick={() => row.previous ? change(rows.map(r => r === row ? row.previous! : r)) : replace({ review: "rejected" })}>Reject</button>
             </div>
@@ -189,7 +191,7 @@ export function Review({ rows, layouts, change }: { rows: Row[]; layouts: Layout
                       value={list ? items.join("\n") : value ?? ""} onChange={e => edit(key, list ? e.target.value.split("\n") : e.target.value)} />}
                 </div>;
               })}</div>
-              {row.method === "inferred" && <p>Graduation inferred from the education date range. Verify before approving.</p>}
+              {row.method === "inferred" && <p>The inferred graduation year is excluded from resumes and eligibility until you confirm or correct it.</p>}
               {row.evidence.map((source,i) => source.source === "github" && <fieldset key={i} className="min-w-0 rounded-lg border border-border p-3">
                 <legend className="text-sm font-medium">GitHub · confirm your own experience</legend>
                 <p className="break-all">{source.reference}</p>
@@ -220,7 +222,7 @@ export function Review({ rows, layouts, change }: { rows: Row[]; layouts: Layout
               {!row.claim && !group.some(r => r.previous) && <div className="flex flex-wrap items-center gap-2">
                 <button type="button" className={button} onClick={() => {
                   const id = crypto.randomUUID();
-                  const copy: Row = { ...row, id, review: "unreviewed", method: "corrected" };
+                  const copy: Row = { ...row, id, review: "unreviewed", method: row.method==="inferred"?"inferred":"corrected" };
                   const values = { ...row.values };
                   const rest: Values = {};
                   for (const [key, value] of Object.entries(values)) {

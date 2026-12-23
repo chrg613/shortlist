@@ -1,5 +1,9 @@
 # Shortlist
 
+**[Open Shortlist — Live Beta](https://shortlist-production-c6dbd16e.up.railway.app/)**
+
+Access is currently invitation-only.
+
 Local-first discovery, candidate review and deterministic matching with a separate offline triage CLI. Optional public integrations require explicit action.
 
 For an invite-only hosted installation, follow [the beta deployment guide](docs/HOSTED.md). Google is the default hosted login. Keep email sign-in disabled until SMTP is tested. Use a separate Railway variable set and never upload local env files or Management API tokens. Hosted startup requires its own Supabase project and dedicated volume. Local commands remain separate.

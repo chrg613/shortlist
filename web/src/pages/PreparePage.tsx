@@ -29,7 +29,7 @@ export function Prepare({job,company,base}:{job?:number;company?:string;base?:bo
     try{
       const result=await api<{id:string}>("",base?{kind:"base"}:company?{kind:"company",domain:company}:{kind:"job",id:job});
       navigate("/prepare/"+result.id);
-    }catch{set("Could not prepare. Check the local API and source.")}
+    }catch{set("Could not prepare. Check the service and source.")}
   }}><FileText size={14}/>{base?"Base resume":company?"Prepare Application · outreach":"Prepare Application"}</button>{error}</span>;
 }
 export function PrivateApplications(){
@@ -165,10 +165,10 @@ export function PreparePage(){
         <button className={button} onClick={()=>select({answers:[...docs.answers,{question:"",answer:""}]})}>Add employer question</button>
       </>:<>
         <div className="flex flex-wrap items-center gap-2"><h2 className="mr-auto font-semibold">{tab}</h2>
-          {key==="resume"&&<button className={button} onClick={()=>toggle(!compare)}>Compare with base</button>}
+          {!base&&key==="resume"&&<button className={button} onClick={()=>toggle(!compare)}>Compare with base</button>}
         </div>
         {key==="resume"&&<Builder key={pack.version} pack={pack} put={resume=>select({resume})}/>}
-        {docs[key]!==g.documents[key]&&<p className="text-amber-900">Edited locally. Check changes against approved evidence before sharing.</p>}
+        {docs[key]!==g.documents[key]&&<p className="text-amber-900">Edited draft. Check changes against approved evidence before sharing.</p>}
         <div className="grid min-w-0 gap-4 xl:grid-cols-2">
           <div className="min-w-0"><p className="mb-2 text-xs text-slate-500">Editable draft</p>
             <textarea className={input+" min-h-80"} aria-label={tab+" editor"} rows={key==="resume"?23:14} value={docs[key]} placeholder="Add approved evidence in Profile or write your own draft." onChange={e=>select({[key]:e.target.value})}/></div>
@@ -185,7 +185,7 @@ export function PreparePage(){
     <section className={card}>
       {!base&&tab!=="Review & track"&&<details><summary className="cursor-pointer font-semibold">Eligibility, research and questions · {warning.length} checks</summary>
         {[...warning,...t.requirements].map((r,i)=><p className="mt-2" key={i}>{r}</p>)}</details>}
-      <details><summary className="cursor-pointer font-semibold">Approved evidence · {g.relevant.length} relevant entries</summary>
+      <details><summary className="cursor-pointer font-semibold">Approved evidence{!base&&" · "+g.relevant.length+" relevant entries"}</summary>
         <p className="my-2 text-xs">Entries refer to the version of your profile used for this draft. Compensation and relocation come from saved country preferences. Personal edits require your own review.</p>
         {g.ordered.map((b,i)=><div className="my-2 border-l-2 border-blue-200 pl-2" key={i}><p className="text-xs text-slate-500">{b.priority>0?"Relevant · ":""}{b.ref}</p>{b.text}</div>)}</details>
       {pack.status==="Draft"&&!past&&<button className={button} onClick={()=>run(async()=>{

@@ -303,7 +303,14 @@ export function DiscoveryPage() {
         <button className={quickChipClass(!personal)} aria-pressed={!personal} onClick={() => setPersonal(false)}>All discovered jobs</button>
         <button className={quickChipClass(personal)} aria-pressed={personal} onClick={() => setPersonal(true)}>My matches</button>
       </div>
-      {personal ? <Matches key={revision} /> : overviewQuery.isLoading ? (
+      {overview&&<section className="rounded-xl border border-border bg-white p-4 text-sm" aria-label="Collection health">
+        <strong>{overview.activePostings} active · {overview.distinctPostings} collected</strong>
+        <p>Last successful source refresh · {overview.latestSuccessAt?formatDateTime(overview.latestSuccessAt):"None yet"}</p>
+        <p>Active means seen on the latest available board in the past 72 hours. Only selected employers are covered. Check the listing before applying.</p>
+        {!!overview.failedSources?.length&&<p role="status">Failed or incomplete sources · {overview.failedSources.join(", ")}</p>}
+        {!overview.distinctPostings&&<p>Collection is empty. There are no postings to compare yet. This says nothing about your fit.</p>}
+      </section>}
+      {personal ? overview?.distinctPostings===0?null:<Matches key={revision} /> : overviewQuery.isLoading ? (
         <div className="rounded-lg border border-[#E6E4DF] bg-white">
           <LoadingState label="Loading discovery database…" />
         </div>
@@ -366,8 +373,7 @@ export function DiscoveryPage() {
               </span>
             </div>
             <span className="text-[11px] text-[#76746E]">
-              Refresh reloads stored data; run{" "}
-              <code>npm run discovery:refresh</code> to fetch updates.
+              Refresh reloads saved results. Collection runs separately.
             </span>
           </div>
 

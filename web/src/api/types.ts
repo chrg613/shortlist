@@ -307,6 +307,8 @@ export interface DiscoveryOverviewSource {
 
 export interface DiscoveryOverviewData {
   readonly normalizerVersion: string;
+  readonly failedSources:string[];
+  readonly activePostings:number;
   readonly distinctPostings: number;
   readonly sources: readonly DiscoveryOverviewSource[];
   readonly latestSuccessAt: string | null;

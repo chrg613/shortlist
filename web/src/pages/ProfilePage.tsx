@@ -126,6 +126,7 @@ function Markets({ initial, countries, remote }: { initial: Preferences; countri
   </section>;
 }
 
+const hosted=!!document.querySelector("meta[name=shortlist-hosted]");
 export function ProfilePage() {
   const [snapshot, setSnapshot] = useState<Snapshot>();
   const [rows, setRows] = useState<Row[]>([]);
@@ -139,7 +140,7 @@ export function ProfilePage() {
     let active = true;
     void request<Snapshot>("GET").then(data => {
       if (active) { setSnapshot(data); setRows(data.profile ? rowsFrom(data.profile) : []); setPrefs(data.profile?.preferences ?? {}); setRemote(data.profile?.worldwideRemote ?? false); }
-    }).catch(() => setMessage("Cannot load profile. Check the local API and reload."));
+    }).catch(() => setMessage("Cannot load profile. Check the profile service and reload."));
     return () => { active = false; };
   }, []);
   async function run(action: () => Promise<void>) {
@@ -187,7 +188,7 @@ export function ProfilePage() {
     <div className="flex flex-wrap items-center justify-between gap-3">
       <h1 className="text-2xl font-semibold tracking-tight">Profile</h1>
       {snapshot.profile&&<Prepare base/>}
-      <span className="text-ink-secondary">Private · stored on this device</span>
+      <span className="text-ink-secondary">{hosted?"Private · saved to your hosted account":"Private · stored on this device"}</span>
     </div>
     <fieldset disabled={busy} className="min-w-0 space-y-5">
       <nav aria-label="Profile steps" className="grid grid-cols-2 gap-1 rounded-xl border border-border bg-white p-1 sm:grid-cols-4">
@@ -199,7 +200,7 @@ export function ProfilePage() {
       <div role="status" className="break-words text-ink-secondary empty:hidden">{busy ? "Working…" : message}</div>
       {step === 0 && <section className={card}>
         <h2 className="text-lg font-semibold">{rows.length ? "Your profile · " + approved.length + " approved" : "Start your profile"}</h2>
-        <p className="text-ink-secondary">Import a resume to preview new suggestions alongside your entries. Nothing changes on disk until you confirm.</p>
+        <p className="text-ink-secondary">Import a resume to preview new suggestions alongside your entries. Nothing is saved until you confirm.</p>
         <label className="block rounded-lg border border-dashed border-border bg-canvas p-5">Resume · text PDF or UTF-8 TXT · up to 2 MiB
           <input type="file" accept=".txt,.pdf" className="mt-3 block w-full file:mr-3 file:rounded-md file:bg-white file:px-3 file:py-2 file:text-accent" onChange={e => {
             const file = e.target.files?.[0];
@@ -229,7 +230,7 @@ export function ProfilePage() {
         <Markets key={String(snapshot.revision) + clearCount} countries={snapshot.countries} remote={remote} initial={prefs} />
       </div>
       {step === 3 && <section className={card}>
-        <h2 className="text-lg font-semibold">Confirm local profile</h2>
+        <h2 className="text-lg font-semibold">{hosted?"Confirm account profile":"Confirm local profile"}</h2>
         <p>{approved.length} approved · {rows.length - approved.length} rejected</p>
         <p className="text-ink-secondary">Saving removes rejected entries. Approved records may include original source text. Nothing is shared externally.</p>
         {approved.map(row => <div key={row.id} className="break-words border-t border-border pt-2"><strong>{row.claim?.field ?? row.section}</strong> · {title(row)}</div>)}
@@ -249,11 +250,11 @@ export function ProfilePage() {
             setSnapshot(saved);
             setRows(saved.profile ? rowsFrom(saved.profile) : []);
             setStep(0);
-            setMessage("Profile saved locally.");
+            setMessage(hosted?"Profile saved to your account.":"Profile saved locally.");
           })}>Save approved profile</button>}
         {step === 2 && pending > 0 && <span>Review pending entries before confirming.</span>}
         <button type="button" className="ml-auto text-red-700" onClick={event => {
-          if (!window.confirm("Delete the local profile, preferences, saved leads, private application packs, tracking history, reusable answers and unsaved entries?")) return;
+          if (!window.confirm("Delete the profile, preferences, saved leads, private application packs, tracking history, reusable answers and unsaved entries?")) return;
           const form = event.currentTarget.form;
           void run(async () => {
             await request("DELETE", { revision: snapshot.revision, confirm: true });

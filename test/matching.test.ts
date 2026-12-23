@@ -100,7 +100,12 @@ test("unconfirmed repository signals and pending records cannot contribute", () 
   const github = project.evidence.at(-1)!;
   if (github.source !== "github") throw Error();
   assert.deepEqual(evaluate({},p).missingPreferred, ["Rust"]);
+  const unconfirmed=plan(p,[],[]);
+  assert.ok(unconfirmed.repositorySignals.includes("Rust"));
+  assert.ok(!unconfirmed.uncertain.some(s=>s.skill==="Rust"));
+  assert.equal(unconfirmed.frequency.length,0);
   github.confirmedExperience.push("Rust");
+  assert.equal(plan(p,[],[]).strengths.find(s=>s.skill==="Rust")?.context,"User-confirmed");
   assert.equal(evaluate({},p).matches.find(m => m.skill === "Rust")?.records[0]?.kind, "Confirmed GitHub");
   project.review = "unreviewed";
   assert.deepEqual(evaluate({},p).missingPreferred, ["Rust"]);
@@ -264,4 +269,75 @@ test("plan handles empty coverage, counts postings once, and prioritizes immedia
 test("spaced resume headings preserve structured skills",()=>{
   const parsed=deterministic.extract("Avery Example\nT E C H N I C A L   S K I L L S\nPython, SQL");
   assert.ok(parsed.entities.some(e=>e.kind==="Skills"));
+});
+
+import {profiles} from "./progression.js";
+test("seven-day progression varies with relevant evidence even without a job sample",()=>{
+  const plans=Object.entries(profiles).map(([label,p])=>{
+    const result=plan(p,[],[]);
+    assert.equal(result.days.length,7);
+    assert.ok(result.paths.length>=2,label);
+    assert.equal(result.frequency.length,0);
+    return result.days[1]!.action;
+  });
+  assert.ok(new Set(plans).size>=7);
+  assert.match(plans[1]!,/Transit atlas.*spatial index/);
+  assert.match(plans[2]!,/query plans/);
+  assert.match(plans[3]!,/Scene lab.*reprojection/);
+  assert.match(plans[4]!,/baseline.*classifier/);
+  assert.match(plans[5]!,/spreadsheet/);
+  assert.match(plans[6]!,/available hours/);
+  const mixed=plan(profiles.Engineering,[],[]);
+  assert.match(mixed.paths[0]!,/Backend/);
+  assert.match(mixed.today!.action,/spatial API.*Transit atlas/);
+  assert.match(mixed.paths.join(" "),/Graphics/);
+  assert.doesNotMatch(mixed.days[1]!.action,/three public stops|duplicate IDs/);
+  assert.equal(mixed.strengths.find(s=>s.skill==="Django")?.context,"Internship");
+  assert.equal(mixed.strengths.find(s=>s.skill==="GIS")?.context,"Project");
+  const actual=plan(profiles.Internship,[{...job,description:"Django required"}],[]);
+  assert.match(actual.paths[0]!,/Django required by Example/);
+});
+test("inferred graduation is withheld independently of approved school facts",()=>{
+  const p=structuredClone(synthetic);
+  if(!("entities" in p))throw Error();
+  const school=p.entities.find(e=>e.kind==="Education")!;
+  school.method="inferred";
+  const resume=()=>generate(p,{...java,kind:"base",topics:[],questions:[],countries:[],requirements:[]}).documents.resume;
+  assert.match(resume(),/Sample College/);
+  assert.doesNotMatch(resume(),/Expected graduation 2027/);
+  school.method="corrected";
+  assert.match(resume(),/Expected graduation 2027/);
+});
+test("internship shared year and continuation survive extraction",()=>{
+  const result=deterministic.extract("INTERNSHIPS\nBackend Intern | Sample Labs | May – August 2026\n• Implemented Django services\n\nwith PostgreSQL validation\n• Tested API responses");
+  const role=result.entities.find(e=>e.kind==="Experience")!;
+  assert.equal(role.details.startDate,"May 2026");
+  assert.equal(role.details.endDate,"August 2026");
+  assert.deepEqual(role.details.responsibilities,["Implemented Django services with PostgreSQL validation","Tested API responses"]);
+});
+
+test("today follows actionable deadlines, completed work and stable scoped identities",()=>{
+  const now=new Date("2027-03-01T12:00:00Z");
+  const dated=(id:number,date:string)=>({...job,id,externalId:String(id),company:"Company "+id,description:"C++ required. Apply by "+date});
+  const jobs=[dated(1,"2027-02-27"),dated(2,"2027-03-19"),dated(3,"2027-03-04")];
+  const p=structuredClone(profiles.Engineering);
+  const result=plan(p,jobs,[],now);
+  assert.match(result.today!.action,/Company 3/);
+  assert.match(result.today!.reason,/2027-03-04/);
+  p.career!.progress[result.today!.id]="Done";
+  assert.match(plan(p,jobs,[],now).today!.action,/Company 2/);
+  const noJobs=plan(p,[],[],now);
+  assert.doesNotMatch(noJobs.today!.action,/listing|local GIS|three public stops/);
+  p.career!.progress[noJobs.today!.id]="Done";
+  p.career!.minutes=5;
+  const next=plan(p,[],[],now);
+  assert.equal(next.today!.id,noJobs.days[1]!.id);
+  assert.equal(next.today!.minutes,5);
+  p.career!.interests="Graphics";
+  assert.match(plan(p,[],[],now).today!.action,/Scene lab/);
+  if(!("entities" in p))throw Error();
+  const scene=p.entities.find(e=>e.kind==="Projects"&&e.details.name==="Scene lab");
+  if(scene?.kind!=="Projects")throw Error();
+  scene.details.description=["Measured reprojection error on two cameras."];
+  assert.match(plan(p,[],[],now).paths[0]!,/peak memory/);
 });

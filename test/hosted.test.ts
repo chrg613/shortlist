@@ -130,7 +130,7 @@ test("Supabase-shaped PostgreSQL schema, forced RLS and authenticated Fastify ro
   assert.deepEqual((await pg.query("select owner from shortlist.feedback")).rows,[{owner:b}]);
 });
 
-import {schedule} from "../src/hosted/server.js";
+import {schedule,onVolume} from "../src/hosted/server.js";
 test("one scheduler claim per UTC day, isolated failure, no real refresh",async()=>{
   const db=openDatabase(":memory:");
   try{
@@ -157,4 +157,27 @@ test("hosted login defaults to Google and rejects cross-project databases",()=>{
   assert.equal(settings({...env,DATABASE_URL:url}).emailEnabled,false);
   for(const DATABASE_URL of [url.replace("fixture","other"),url.replace("5432","6543"),"postgresql://shortlist_app:synthetic@db.other.supabase.co/postgres"])
     assert.throws(()=>settings({...env,DATABASE_URL}));
+});
+
+test("empty hosted storage catches up before the UTC slot and reports isolated errors",async()=>{
+  const db=openDatabase(":memory:");
+  runMigrations(db.db);
+  let attempts=0;
+  try{
+    const stop=schedule(db,"23:59",async()=>{attempts++;throw Error("offline test")});
+    await stop();
+    assert.ok(attempts>0);
+    const {getDiscoveryOverview}=await import("../src/api/services/discovery.js");
+    const health=getDiscoveryOverview(db);
+    assert.equal(health.failedSources.length,attempts);
+    assert.equal(health.activePostings,0);
+    assert.equal(health.latestSuccessAt,null);
+  }finally{db.close()}
+});
+
+test("Railway discovery path must be inside the reported volume",()=>{
+  assert.ok(onVolume("/state/discovery.db","/state"));
+  assert.ok(!onVolume("/state-copy/discovery.db","/state"));
+  assert.ok(!onVolume("/state/../tmp/discovery.db","/state"));
+  assert.ok(!onVolume("/state/discovery.db",undefined));
 });

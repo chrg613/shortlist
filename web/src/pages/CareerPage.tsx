@@ -41,7 +41,7 @@ function Interpret({p,model}:{p:Snapshot;model:string}){
     const key=JSON.stringify([p.revision,job.id,job.requirementsKey,model]);
     const cached=cache.current.get(key);
     if(cached){set(cached);return;}
-    if(!confirm("Send only skill and requirement terms from the public posting to Gemini? Your profile stays local."))return;
+    if(!confirm("Send only skill and requirement terms from the public posting to Gemini? Your profile is excluded from this request."))return;
     set("Checking…");
     try{
       const response=await fetch("/api/analysis/job",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:job.id,confirm:true,career:true})});
@@ -54,7 +54,7 @@ function Interpret({p,model}:{p:Snapshot;model:string}){
       const suggestion=model+" · "+result.status+" · "+job.company+" · “"+claim.quote+"” — "+(proof?"Check whether "+proof.source+" demonstrates this requirement.":"Find a verified example before claiming this requirement.");
       cache.current.set(key,suggestion);
       set(suggestion);
-    }catch{set("No validated AI suggestion. Your local plan is unchanged.");}
+    }catch{set("No validated AI suggestion. Your existing plan is unchanged.");}
   }}>Interpret one public listing with Gemini</button><p role="status">{message}</p></div>;
 }
 export function CareerPage(){
@@ -65,13 +65,13 @@ export function CareerPage(){
   const [selected,select]=useState<number>();
   const [model,setModel]=useState("");
   useEffect(()=>{
-    void load().then(set).catch(()=>show("Could not load your plan. Check the local API."));
+    void load().then(set).catch(()=>show("Could not load your plan. Check the career service."));
     void fetch("/api/analysis/status").then(r=>r.json()).then(a=>{if(a.careerEnabled)setModel(a.model)}).catch(()=>setModel(""));
   },[]);
-  if(!p)return <p role="status">{error||"Comparing local evidence and openings…"}</p>;
+  if(!p)return <p role="status">{error||"Comparing approved evidence and openings…"}</p>;
   const {goal,days}=p;
   const done=days.filter(d=>d.status==="Done").length;
-  const next=days.find(d=>d.status==="Open");
+  const next=p.today;
   const save=async(career:Career)=>{
     wait(true);show("");
     try{
@@ -96,8 +96,9 @@ export function CareerPage(){
       <div className="min-w-0 space-y-5">
         <section className="rounded-2xl border border-blue-200 bg-blue-50 p-5 text-blue-950">
           <h2 className="flex items-center gap-2 font-semibold"><CalendarDays size={17}/> Today’s action</h2>
-          <p className="my-2 text-lg font-medium">{next?.action??"No open actions. Revisit any step below."}</p>
-          {next&&<p>{next.minutes} min · {next.reason}</p>}
+          <p className="my-2 text-lg font-medium">{next?.action??"All current actions reviewed. Update your goal or add evidence to plan the next step."}</p>
+          {next&&<><p>{next.minutes} min · {next.reason}</p>
+            <button disabled={busy||edit} className={link+" mt-3"} onClick={()=>void save({...goal,progress:{...goal.progress,[next.id]:"Done"}})}>Mark today’s action done</button></>}
         </section>
         <section className={card}><h2 className="flex justify-between font-semibold">Seven-day plan <span className="font-normal text-slate-500">{done} of 7 completed</span></h2>
           {days.map((d,i)=><div key={d.id} className="flex flex-wrap items-start justify-between gap-2 border-t border-border pt-3">
@@ -112,12 +113,14 @@ export function CareerPage(){
         </section>
       </div>
       <div className="min-w-0 space-y-5">
-        <section className={card}><h2 className="font-semibold">What you already have</h2>
+        <section className={card}><h2 className="font-semibold">Your skill evidence</h2>
           {!p.strengths.length&&<p>Start with a class exercise or a task you helped someone finish. Add it manually in Profile. No resume or GitHub account needed.</p>}
-          <div className="flex flex-wrap gap-2">{p.strengths.map(s=><span key={s.skill} className="rounded-md bg-slate-100 px-2 py-1 text-xs">{s.skill}{s.inference?" · inferred":s.source.startsWith("Coursework")?" · class":s.source.startsWith("Declared")?" · listed":""}</span>)}</div>
+          <div className="flex flex-wrap gap-2">{p.strengths.map(s=><span key={s.skill} className="rounded-md bg-slate-100 px-2 py-1 text-xs">{s.skill} · {s.context}</span>)}</div>
           {!!p.strengths.length&&<details><summary className={link}>View evidence and transferable skills</summary>{p.strengths.map(s=><p key={s.skill}>{s.skill} — {s.source} {s.inference&&" · "+s.inference}</p>)}</details>}
         </section>
-        <section className={card}><h2 className="font-semibold">What you could improve</h2>
+        {!!p.repositorySignals.length&&<details className={card}><summary className={link}>Unconfirmed repository technologies</summary>
+          <p>{p.repositorySignals.join(", ")}</p><p>These describe a repository, not your contributions or weaknesses. Confirm tools you used in Profile.</p></details>}
+        <section className={card}><h2 className="font-semibold">Employer requirements and evidence gaps</h2>
           <p>Required skills in {p.sample} relevant postings out of {p.total} collected. {p.coverage} {p.unknownContracts>0&&p.unknownContracts+" have unknown contract hours."}</p>
           {p.frequency.slice(0,6).map(f=><details key={f.skill}><summary className="cursor-pointer">{f.skill} · {f.sources.length}/{p.sample} · {f.status}</summary>{f.sources.map(s=><p key={s}>{s}</p>)}</details>)}
           {p.uncertain.map(u=><p key={u.skill}>{u.skill} · {u.status}</p>)}
@@ -131,7 +134,7 @@ export function CareerPage(){
             <details><summary>Why this role?</summary>{[...j.evidence,...j.missing.map(s=>"Needs evidence · "+s),...j.questions].map(s=><p key={s}>{s}</p>)}</details></div>)}
           {model&&<Interpret key={p.revision} p={p} model={model}/>}
         </section>
-        <section className={card}><h2 className="flex gap-2 font-semibold"><Compass size={18}/>Alternative directions</h2>
+        <section className={card}><h2 className="flex gap-2 font-semibold"><Compass size={18}/>Career directions and evidence</h2>
           {p.paths.map(s=><p key={s}>{s}</p>)}{p.companies.map(c=><p key={c.name}>Explore {c.name} · {c.reason}</p>)}
           <Link className={link} to="/explore">Explore companies · openings unconfirmed ↗</Link>
         </section>

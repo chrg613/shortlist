@@ -24,7 +24,7 @@ function JobAnalysis({ id, model }: { id: number; model: string }) {
   return <div className="space-y-2 rounded-lg border border-border p-3">
     <p>Optional · {model}. Sends only the public job title and description to Google. Results are suggestions and do not change your rank.</p>
     <button type="button" disabled={busy} className="text-accent" onClick={analyze}>{busy ? "Analyzing…" : "Analyze this job with Gemini"}</button>
-    {failed && <p>Analysis unavailable. Local matching remains active.</p>}
+    {failed && <p>Analysis unavailable. Deterministic matching remains active.</p>}
     {result && <p role="status">{result.status} · {result.reason ?? result.claims.length + " suggestions for review"} · {result.rejected} rejected</p>}
     {result?.claims.map((c,i) => <blockquote key={i}><strong>{c.category} · {c.strength} · {c.value}</strong><p>{c.quote}</p></blockquote>)}
   </div>;
@@ -79,16 +79,16 @@ export function Matches() {
         const result = await response.json();
         if (!controller.signal.aborted) setData(result.data);
       }).catch(() => {
-        if (!controller.signal.aborted) setError("Could not load matches. Check the local API and discovery database.");
+        if (!controller.signal.aborted) setError("Could not load matches. Check the service and discovery database.");
       });
     return () => controller.abort();
   }, [page]);
   if (error) return <p role="alert">{error}</p>;
-  if (data === undefined) return <p role="status">Comparing approved evidence with local postings…</p>;
+  if (data === undefined) return <p role="status">Comparing approved evidence with collected postings…</p>;
   if (data === null) return <p className="rounded-lg border border-border bg-white p-5">
     Save approved entries in <Link className="text-accent" to="/profile">Profile</Link> to see personalized matches.</p>;
   return <section className="space-y-3 text-sm">
-    <p className="text-ink-secondary">{data.total} postings · Deterministic ranking · {model ? "AI available on request" : "AI disabled or unavailable"} · Ranked using approved local evidence. Coursework alone cannot satisfy a skill requirement. Confirm availability before applying.</p>
+    <p className="text-ink-secondary">{data.total} postings · Deterministic ranking · {model ? "AI available on request" : "AI disabled or unavailable"} · Ranked using approved evidence. Coursework alone cannot satisfy a skill requirement. Confirm availability before applying.</p>
     {page===1&&!data.items.some(m=>["RECOMMENDED","NEEDS_REVIEW"].includes(m.decision))&&<p>No current fits confirmed. <Link to="/career" className="text-accent">See alternatives and next steps</Link></p>}
     {data.items.map(item => <article key={item.id} className="space-y-2 break-words rounded-xl border border-border bg-white p-4">
       <div className="flex flex-wrap justify-between gap-2">

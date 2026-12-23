@@ -9,6 +9,6 @@ export function compose(blocks:Block[]){
   return sections.flatMap(section=>{
     const rows=blocks.filter(b=>b.section===section);
     if(!rows.length)return [];
-    return [(section==="Contact"?"":section.toUpperCase()+"\n")+rows.map(b=>b.text).join(section==="Technical skills"?" · ":"\n")];
+    return [(section==="Contact"?"":section.toUpperCase()+"\n")+rows.map(b=>b.text).join("\n")];
   }).join("\n\n");
 }

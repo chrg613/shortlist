@@ -5,9 +5,11 @@ import { extract, skills, type Posting, type Signal } from "./requirements.js";
 import {normalizeLocation} from "../discovery/normalization/location.js";
 import {positive, statements,stance,approvedStack} from "./evidence.js";
 export type Profile = z.infer<typeof profileSchema>;
-type Proof = { kind: "Employment" | "Project" | "Confirmed GitHub" | "Declared" | "Coursework"; record: string; inference?: string };
+type Proof = { kind: "Employment" | "Project" | "Confirmed GitHub" | "Declared" | "Coursework"; record: string; internship?:boolean; inference?: string };
 export function candidate(profile: Profile) {
   const evidence = new Map<string, Proof[]>();
+  const measurements=new Set<string>();
+  const repositorySignals=new Set<string>();
   const uncertain = new Map<string,string>();
   const years = new Set<string>();
   const languages: string[] = [];
@@ -15,9 +17,10 @@ export function candidate(profile: Profile) {
   const workYears = new Set<number>();
   let priorInternship = false;
   const graduate = (s: string) => { for (const year of s.match(/20\d{2}/g) ?? []) years.add(year); };
-  function add(text: string, kind: Proof["kind"], record: string, related: string[] = []) {
+  function add(text: string, kind: Proof["kind"], record: string, related: string[] = [], internship=false) {
     for(const s of statements(text)) if(s.status!=="affirmative") for(const term of s.terms) uncertain.set(term,s.status);
     text=positive(text);
+    if((kind==="Project"||kind==="Employment")&&/\b(?:benchmarked|profiled|measured (?:latency|memory|throughput)|reprojection error)\b/i.test(text))measurements.add(record);
     const direct = skills(text);
     const inferred = new Map<string,string>();
     if (kind !== "Coursework") {
@@ -36,14 +39,14 @@ export function candidate(profile: Profile) {
     }
     for (const skill of new Set([...direct,...inferred.keys()])) {
       const list = evidence.get(skill) ?? [];
-      if (!list.some(p => p.kind === kind && p.record === record)) list.push({ kind, record, ...(!direct.includes(skill) ? { inference: inferred.get(skill)! } : {}) });
+      if (!list.some(p => p.kind === kind && p.record === record)) list.push({ kind, record, internship, ...(!direct.includes(skill) ? { inference: inferred.get(skill)! } : {}) });
       evidence.set(skill, list);
     }
   }
   for (const claim of profile.claims) {
     if (claim.review !== "approved" || claim.method==="inferred") continue;
     if (["Employment","Internships","Contributions","Projects"].includes(claim.field)) {
-      add(claim.value,["Employment","Internships"].includes(claim.field)?"Employment":"Project",claim.reference);
+      add(claim.value,["Employment","Internships"].includes(claim.field)?"Employment":"Project",claim.reference,[],claim.field==="Internships");
       if(claim.field==="Internships"&&stance(claim.value)==="affirmative"&&/\bintern(ship)?\b/i.test(claim.value))priorInternship=true;
     }
     if (claim.field === "Technical skills") add(claim.value, "Declared", positive(claim.value));
@@ -51,13 +54,13 @@ export function candidate(profile: Profile) {
     if (claim.field === "Languages") languages.push(claim.value);
   }
   if ("entities" in profile) for (const [i, e] of profile.entities.entries()) {
-    if (e.review !== "approved" || e.method==="inferred") continue;
+    if (e.review !== "approved" || e.method==="inferred"&&e.kind!=="Education") continue;
     const fallback = e.kind + " #" + (i + 1);
     switch (e.kind) {
       case "Education":
         doctorate ||= /ph\.?d|doctorate|博士/i.test(e.details.degree ?? "");
         postgraduate ||= doctorate || /master|m\.?tech|m\.?sc|^m\.?s\.?$|修士/i.test(e.details.degree ?? "");
-        graduate(e.details.expectedGraduation ?? "");
+        if(e.method!=="inferred")graduate(e.details.expectedGraduation ?? "");
         add(e.details.coursework?.join(", ") ?? "", "Coursework", e.details.institution ?? fallback);
         break;
       case "Languages": languages.push(e.details.language ?? ""); break;
@@ -67,7 +70,7 @@ export function candidate(profile: Profile) {
         for (let y = start; y < end; y++) workYears.add(y);
         priorInternship ||= stance(e.details.role??"")==="affirmative" && /\bintern(?:ship)?\b|インターン/i.test([e.details.role, e.details.employmentType].join(" "));
         add([e.details.role, ...approvedStack(e.details.technologies,e.details.responsibilities), ...e.details.responsibilities ?? []].join("\n"),
-          "Employment", [e.details.company, e.details.role].filter(Boolean).join(" · ") || fallback);
+          "Employment", [e.details.company, e.details.role].filter(Boolean).join(" · ") || fallback,[],/intern|インターン/i.test([e.details.role,e.details.employmentType].join(" ")));
         break;
       case "Projects": {
         const name = e.details.name ?? fallback;
@@ -75,7 +78,7 @@ export function candidate(profile: Profile) {
         const confirmedSkills = skills(confirmed.join("\n"));
         add(confirmed.join("\n"), "Confirmed GitHub", name);
         for(const g of e.evidence)if(g.source==="github")for(const signal of g.signals){
-          if(!g.confirmedExperience.includes(signal.technology))uncertain.set(signal.technology,"unconfirmed repository signal");
+          if(!g.confirmedExperience.includes(signal.technology))repositorySignals.add(signal.technology);
         }
         const other = approvedStack(e.details.technologies,e.details.description).filter(t => !skills(t).some(s => confirmedSkills.includes(s)));
         add([e.details.name?.match(/3D Gaussian Splatting|3DGS|3D reconstruction/i)?.[0], ...other, ...e.details.description ?? [], e.details.subtitle].join("\n"), "Project", name, confirmedSkills);
@@ -86,7 +89,7 @@ export function candidate(profile: Profile) {
     }
   }
   const availability=profile.claims.filter(c=>c.review==="approved"&&c.field==="Availability").map(c=>c.value).join(" ");
-  return { evidence, uncertain, career:profile.career, availability, years, languages, priorInternship, postgraduate, doctorate, workYears: workYears.size, remote: profile.worldwideRemote, preferences: profile.preferences };
+  return { evidence, measurements, repositorySignals, uncertain, career:profile.career, availability, years, languages, priorInternship, postgraduate, doctorate, workYears: workYears.size, remote: profile.worldwideRemote, preferences: profile.preferences };
 }
 
 const order = ["RECOMMENDED", "NEEDS_REVIEW", "PREPARE_FOR", "WATCHLIST", "SKIP", "ALREADY_APPLIED", "BLOCK"] as const;

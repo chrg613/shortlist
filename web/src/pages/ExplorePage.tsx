@@ -53,7 +53,7 @@ function Brief({item,close,save}:{item:Item;close:()=>void;save:(s:State)=>Promi
       <p className="text-xs text-slate-600">Private working copy. Check every claim before sharing. Nothing is sent. Saved drafts keep their original evidence until you edit them.</p>
       <div className="flex flex-wrap items-center gap-3"><button className={primary} disabled={writing} onClick={async()=>{
         setWriting(true);
-        try{await save({status:"saved",draft});setMessage("Brief saved locally.");}catch{setMessage("Could not save draft.");}finally{setWriting(false)}
+        try{await save({status:"saved",draft});setMessage(document.querySelector("meta[name=shortlist-hosted]")?"Brief saved to your account.":"Brief saved locally.");}catch{setMessage("Could not save draft.");}finally{setWriting(false)}
       }}>Save brief</button><span role="status">{message}</span></div>
     </div>
   </dialog>;
@@ -73,7 +73,7 @@ export function ExplorePage(){
       const result:Data=await r.json();
       setData(result);
       if(!result.items.some(i=>i.worth&&i.state.status!=="dismissed"))setTab(5);
-    }).catch(()=>setError("Could not load the company directory. Check the local API."));
+    }).catch(()=>setError("Could not load the company directory. Check the service."));
   },[]);
   if(!data)return <p role="status">{error||"Finding companies…"}</p>;
   const current=data.items.find(i=>i.id===selected);

@@ -50,7 +50,7 @@ function Login(){
   </main>;
 }
 function Privacy(){
-  return <p>Shortlist stores your approved profile, preferences, progress, drafts, document history and feedback in the beta database. The operator can access stored data. Uploaded files are processed on the server without saving the original file. Approved evidence can contain resume excerpts. Public GitHub lookups and public job AI checks are optional. No applications are sent. Export or delete your account at any time. Backups follow the host’s retention settings.</p>;
+  return <p>Shortlist stores your approved profile, preferences, progress, drafts, document history and feedback in Supabase until account deletion. The operator can access stored data. Railway processes uploaded resumes for extraction. The file is not retained, but saved evidence may include excerpts. Deleting your account removes live data and login access. Backups and provider logs may persist under provider retention policies. Optional GitHub queries send public account and repository identifiers to GitHub. If enabled, confirmed AI checks send public posting data to Gemini. No applications are sent. Export or delete your account at any time.</p>;
 }
 export function Beta(){
   const [session,set]=useState<Session|null>();

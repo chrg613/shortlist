@@ -16,9 +16,9 @@ export function printable(text:string,resume:boolean){
     return '<div class="'+(line.startsWith("• ")?"bullet":title?"title":"")+'">'+value+"</div>";
   }).join("");
   return '<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\';style-src \'unsafe-inline\'"><style>'+
-    '@page{size:A4;margin:16mm 18mm}body{margin:0;font:10.5pt/1.38 Arial,sans-serif;color:#202b39;overflow-wrap:anywhere}'+
-    'h1{font-size:23pt;margin:0 0 4pt;letter-spacing:-.6pt}h2{color:#17496c;font-size:10pt;letter-spacing:normal;border-bottom:1px solid #b3c6d5;padding-bottom:3pt;margin:12pt 0 5pt}'+
-    'h1,h2,.title{break-after:avoid}.title{font-weight:bold;margin-top:4pt}.bullet{padding-left:12pt;text-indent:-12pt}div{white-space:pre-wrap;break-inside:avoid;orphans:3;widows:3}'+
+    '@page{size:A4;margin:15mm 17mm}body{margin:0;font:11pt/1.4 Arial,sans-serif;color:#202b39;overflow-wrap:anywhere}'+
+    'h1{font-size:23pt;margin:0 0 4pt;letter-spacing:-.6pt}h2{color:#17496c;font-size:12pt;letter-spacing:.4pt;border-bottom:1px solid #b3c6d5;padding-bottom:3pt;margin:12pt 0 5pt}'+
+    'h1,h2,.title{break-after:avoid}.title{font-weight:bold;margin-top:4pt}.bullet{padding-left:12pt;text-indent:-12pt}div{overflow-wrap:anywhere;white-space:pre-wrap;break-inside:avoid;orphans:3;widows:3}'+
     (resume?"":"body{font-size:11.5pt;line-height:1.6}")+"</style>"+body;
 }
 export class PdfBusy extends Error {}

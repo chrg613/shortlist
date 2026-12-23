@@ -102,6 +102,8 @@ export interface DiscoveryOverviewSource {
 
 export interface DiscoveryOverviewData {
   readonly normalizerVersion: string;
+  readonly activePostings:number;
+  readonly failedSources:string[];
   readonly distinctPostings: number;
   readonly sources: readonly DiscoveryOverviewSource[];
   readonly latestSuccessAt: string | null;
@@ -115,6 +117,17 @@ export interface DiscoveryOverviewData {
     readonly normalizedCount: number;
     readonly pendingCount: number;
   };
+}
+
+export function activePostingIds(conn:DatabaseConnection){
+  const rows=conn.sqlite.prepare(`
+    WITH recent AS (
+      SELECT id,row_number() OVER(PARTITION BY source_id ORDER BY retrieved_at DESC,id DESC) AS position
+      FROM discovery_runs WHERE status IN ('success','partial') AND retrieved_at>=? AND retrieved_at<=?
+    )
+    SELECT source_posting_id AS id FROM posting_observations JOIN recent ON recent.id=discovery_run_id WHERE position=1
+  `).all(new Date(Date.now()-72*3600000).toISOString(),new Date().toISOString()) as {id:number}[];
+  return new Set(rows.map(row=>row.id));
 }
 
 export function getDiscoveryOverview(
@@ -231,6 +244,14 @@ export function getDiscoveryOverview(
 
   return {
     normalizerVersion: NORMALIZER_VERSION,
+    activePostings:activePostingIds(conn).size,
+    failedSources:[...new Set([...(conn.sqlite.prepare("select 1 from sqlite_master where name='beta_source_status'").get()
+      ? (conn.sqlite.prepare("select company from beta_source_status where failed=1").all() as {company:string}[]).map(r=>r.company):[]),
+      ...(conn.sqlite.prepare(`
+      SELECT display_name FROM discovery_sources s WHERE
+        (SELECT status FROM discovery_runs WHERE source_id=s.id ORDER BY retrieved_at DESC,id DESC LIMIT 1)
+        IN ('partial','failed') ORDER BY display_name
+    `).all() as {display_name:string}[]).map(r=>r.display_name)])],
     distinctPostings: latestPostingRows.length,
     sources: sourceRows.map((s) => ({
       companyKey: s.company_key,

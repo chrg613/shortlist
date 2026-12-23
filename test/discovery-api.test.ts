@@ -521,3 +521,19 @@ it("gates career and discovery separately and falls back on provider failure", a
     await app.close();
   }
 });
+
+import {getDiscoveryOverview} from "../src/api/services/discovery.js";
+it("collection health distinguishes empty, latest observed, missing and historical postings",()=>{
+  const db=openDatabase(":memory:");
+  try{
+    runMigrations(db.db);
+    assert.equal(getDiscoveryOverview(db).activePostings,0);
+    for(const n of [2,1]){
+      const retrievedAt=new Date(Date.now()-n*60000).toISOString();
+      const rows=Array.from({length:n},(_,i)=>makeOpp({retrievedAt,externalPostingId:String(i+1)}));
+      importDiscoveryCapture(db.db,makeCapture("alpha-in","alphain","Alpha India",rows,retrievedAt),{registry:SYNTH_REGISTRY});
+      assert.equal(getDiscoveryOverview(db).activePostings,n);
+    }
+    assert.equal(getDiscoveryOverview(db).distinctPostings,2);
+  }finally{db.close()}
+});

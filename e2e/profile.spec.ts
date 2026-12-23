@@ -373,4 +373,11 @@ test("career goals and task review persist without a resume",async({page})=>{
   await expect(page.getByLabel("Day 1 status")).toHaveValue("Done");
   await page.getByLabel("Day 1 status").selectOption("Irrelevant");
   await expect(page.getByText("0 of 7 completed")).toBeVisible();
+  const today=page.getByRole("heading",{name:"Today’s action"}).locator("..").locator("p").first();
+  const before=await today.innerText();
+  await page.getByRole("button",{name:"Mark today’s action done"}).click();
+  await expect(today).not.toHaveText(before);
+  await page.reload();
+  await expect(page.getByLabel("Day 2 status")).toHaveValue("Done");
+  await expect(today).not.toHaveText(before);
 });
